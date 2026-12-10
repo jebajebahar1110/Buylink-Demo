@@ -1,0 +1,409 @@
+
+/* ==========================================
+   BuyLink - Availability Management
+   ========================================== */
+
+   .availability-management-page {
+    width: 100%;
+    padding: 24px;
+    background: #f8fafc;
+    color: #003060;
+    box-sizing: border-box;
+  }
+  
+  /* Page Heading */
+  
+  .availability-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .availability-breadcrumb {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0 0 10px;
+  }
+  
+  .availability-page-heading h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #003060;
+    margin: 0 0 8px;
+  }
+  
+  .availability-page-heading > div > p:last-child {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+  }
+  
+  /* Information Notice */
+  
+  .availability-info-notice {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  
+  /* Success Message */
+  
+  .availability-success-message {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  
+  /* Main Card */
+  
+  .availability-list-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    min-width: 0;
+  }
+  
+  /* Search & Filters */
+  
+  .availability-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  
+  .availability-toolbar input,
+  .availability-toolbar select {
+    height: 43px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    padding: 0 14px;
+    box-sizing: border-box;
+  }
+  
+  .availability-toolbar input {
+    flex: 1 1 250px;
+    min-width: 180px;
+  }
+  
+  .availability-toolbar select {
+    flex: 0 1 190px;
+    min-width: 160px;
+  }
+  
+  .availability-toolbar input:focus,
+  .availability-toolbar select:focus {
+    outline: none;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  }
+  
+  /* Table */
+  
+  .availability-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .availability-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+  }
+  
+  .availability-table th {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 15px 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .availability-table td {
+    color: #475569;
+    padding: 15px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  
+  .availability-table tbody tr:hover {
+    background: #f8fafc;
+  }
+  
+  .availability-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .availability-empty {
+    text-align: center;
+    padding: 28px !important;
+    color: #64748b;
+  }
+  
+  /* Stock Status Badges */
+  
+  .availability-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  
+  .availability-status.inStock {
+    background: #dcfce7;
+    color: #166534;
+  }
+  
+  .availability-status.lowStock {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  
+  .availability-status.outOfStock {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  
+  /* Table Action Buttons */
+  
+  .availability-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .availability-edit-button,
+  .availability-history-button {
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+  }
+  
+  .availability-edit-button {
+    background: #0f766e;
+    color: #ffffff;
+    border: 1px solid #0f766e;
+  }
+  
+  .availability-edit-button:hover {
+    background: #115e59;
+  }
+  
+  .availability-history-button {
+    background: #ffffff;
+    color: #0f766e;
+    border: 1px solid #0f766e;
+  }
+  
+  .availability-history-button:hover {
+    background: #f0fdfa;
+  }
+  
+  /* Modal Overlay */
+  
+  .availability-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.58);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    box-sizing: border-box;
+  }
+  
+  /* Modal */
+  
+  .availability-modal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 26px;
+    box-sizing: border-box;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+  }
+  
+  .availability-modal h3 {
+    font-size: 21px;
+    color: #003060;
+    margin: 0 0 12px;
+  }
+  
+  .availability-modal-product {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 22px;
+  }
+  
+  .availability-current-value {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #003060;
+    margin-bottom: 20px;
+  }
+  
+  /* Modal Form */
+  
+  .availability-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .availability-modal label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .availability-modal input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+  
+  .availability-modal input:focus {
+    outline: none;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  }
+  
+  .availability-error-message {
+    color: #dc2626;
+    font-size: 13px;
+    margin: 0;
+  }
+  
+  /* Modal Buttons */
+  
+  .availability-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  
+  .availability-save-button,
+  .availability-cancel-button {
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .availability-save-button {
+    background: #0f766e;
+    color: #ffffff;
+    border: 1px solid #0f766e;
+  }
+  
+  .availability-save-button:hover {
+    background: #115e59;
+  }
+  
+  .availability-cancel-button {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+  }
+  
+  .availability-cancel-button:hover {
+    background: #f1f5f9;
+  }
+  
+  /* Stock History Modal */
+  
+  .availability-history-modal {
+    max-width: 700px;
+  }
+  
+  .availability-history-modal .availability-table {
+    min-width: 460px;
+  }
+  
+  .availability-no-history {
+    background: #f8fafc;
+    color: #64748b;
+    padding: 24px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  /* Responsive Design */
+  
+  @media (max-width: 768px) {
+    .availability-management-page {
+      padding: 16px;
+    }
+  
+    .availability-page-heading h2 {
+      font-size: 23px;
+    }
+  
+    .availability-list-card {
+      padding: 14px;
+    }
+  
+    .availability-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .availability-toolbar input,
+    .availability-toolbar select {
+      flex: 0 0 auto;
+      width: 100%;
+      min-width: 0;
+    }
+  
+    .availability-modal {
+      padding: 20px;
+    }
+  
+    .availability-row-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  

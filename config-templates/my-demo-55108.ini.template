@@ -1,0 +1,15 @@
+[mysqld]
+basedir=__BASEDIR__
+datadir=__DATADIR__
+port=__PORT__
+bind-address=127.0.0.1
+skip-name-resolve
+pid-file=__PIDFILE__
+socket=buylink_portable___PORT__.sock
+log-error=__LOGFILE__
+character-set-server=utf8mb4
+collation-server=utf8mb4_unicode_ci
+
+[client]
+port=__PORT__
+default-character-set=utf8mb4

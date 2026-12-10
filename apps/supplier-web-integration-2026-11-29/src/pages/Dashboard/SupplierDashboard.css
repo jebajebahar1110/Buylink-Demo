@@ -1,0 +1,225 @@
+
+/* BuyLink Supplier Dashboard */
+
+.supplier-dashboard {
+    padding: 24px;
+    min-height: 100%;
+    background: #F8FAFC;
+  }
+  
+  /* Dashboard Heading */
+  
+  .dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .dashboard-breadcrumb {
+    color: #64748B;
+    font-size: 11px;
+    margin: 0 0 8px;
+  }
+  
+  .dashboard-heading h2 {
+    margin: 0;
+    color: #003060;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  
+  .dashboard-demo-label {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #EEF2F6;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  
+  /* Welcome Section */
+  
+  .dashboard-welcome {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .dashboard-welcome h3 {
+    margin: 0 0 8px;
+    color: #003060;
+    font-size: 16px;
+  }
+  
+  .dashboard-welcome p {
+    margin: 0;
+    color: #64748B;
+    font-size: 12px;
+  }
+  
+  /* KPI Cards */
+  
+  .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .dashboard-stat-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #0F766E;
+    border-radius: 8px;
+    padding: 18px;
+  }
+  
+  .stat-green {
+    border-left-color: #16A34A;
+  }
+  
+  .stat-orange {
+    border-left-color: #F59E0B;
+  }
+  
+  .stat-red {
+    border-left-color: #DC2626;
+  }
+  
+  .stat-title {
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+  
+  .stat-value {
+    color: #003060;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  
+  .stat-note {
+    color: #64748B;
+    font-size: 11px;
+    margin: 0;
+  }
+  
+  /* Chart Panel */
+  
+  .dashboard-chart-panel {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 20px;
+  }
+  
+  .dashboard-chart-panel h3 {
+    color: #003060;
+    font-size: 15px;
+    margin: 0 0 24px;
+  }
+  
+  .dashboard-chart-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 12px 0;
+  }
+  
+  /* Doughnut Chart */
+  
+  .delivery-donut {
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .delivery-donut-center {
+    width: 115px;
+    height: 115px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .delivery-donut-center strong {
+    color: #003060;
+    font-size: 30px;
+  }
+  
+  .delivery-donut-center span {
+    color: #64748B;
+    font-size: 12px;
+  }
+  
+  /* Chart Legend */
+  
+  .delivery-chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 150px;
+  }
+  
+  .delivery-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #475569;
+    font-size: 12px;
+  }
+  
+  .delivery-legend-item strong {
+    margin-left: auto;
+    color: #003060;
+  }
+  
+  .delivery-legend-color {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  
+  /* Responsive Layout */
+  
+  @media (max-width: 1100px) {
+    .dashboard-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .supplier-dashboard {
+      padding: 16px;
+    }
+  
+    .dashboard-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .dashboard-stats {
+      grid-template-columns: 1fr;
+    }
+  
+    .dashboard-chart-content {
+      flex-direction: column;
+      gap: 24px;
+    }
+  }
+  

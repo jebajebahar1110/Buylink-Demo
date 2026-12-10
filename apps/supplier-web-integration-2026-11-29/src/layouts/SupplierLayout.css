@@ -1,0 +1,160 @@
+
+/* BuyLink Supplier Application Layout */
+
+.supplier-app-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #F8FAFC;
+  }
+  
+  .supplier-main-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Top Header */
+  
+  .supplier-top-header {
+    min-height: 64px;
+    padding: 12px 24px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  
+  .supplier-header-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .supplier-header-title strong {
+    color: #003060;
+    font-size: 16px;
+  }
+  
+  .supplier-header-title span {
+    color: #64748B;
+    font-size: 11px;
+  }
+  
+  /* Header Actions */
+  
+  .supplier-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  
+  .supplier-header-notification {
+    color: #64748B;
+    font-size: 12px;
+  }
+  
+  .supplier-header-user {
+    color: #003060;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .supplier-logout-button {
+    padding: 9px 14px;
+    background: #0F766E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .supplier-logout-button:hover {
+    background: #115E59;
+  }
+  
+  .supplier-logout-button:focus-visible {
+    outline: 2px solid #003060;
+    outline-offset: 3px;
+  }
+  
+  /* Main Content */
+  
+  
+.supplier-page-content {
+  flex: 1;
+  min-width: 0;
+  background: #F8FAFC;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+  
+  /* Responsive */
+  
+  @media (max-width: 768px) {
+    .supplier-app-layout {
+      flex-direction: column;
+    }
+  
+    .supplier-top-header {
+      padding: 12px 16px;
+      flex-wrap: wrap;
+    }
+  
+    .supplier-header-actions {
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  }
+  
+
+
+/* Original BuyLink Logo in Header */
+
+.supplier-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.supplier-header-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  background: #FFFFFF;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+
+
+/* Dashboard Language Selector */
+
+.supplier-language-select {
+  padding: 9px 12px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  color: #003060;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+.supplier-language-select:focus {
+  border-color: #0F766E;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+@media (max-width: 768px) {
+  .supplier-language-select {
+    max-width: 130px;
+  }
+}

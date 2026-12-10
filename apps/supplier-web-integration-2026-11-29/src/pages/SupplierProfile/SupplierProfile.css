@@ -1,0 +1,225 @@
+
+/* BuyLink Supplier Profile */
+
+.supplier-profile-page {
+    min-height: 100%;
+    padding: 24px;
+    background: #F8FAFC;
+  }
+  
+  /* Page Heading */
+  
+  .profile-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .profile-breadcrumb {
+    margin: 0 0 8px;
+    color: #64748B;
+    font-size: 12px;
+  }
+  
+  .profile-page-heading h2 {
+    margin: 0 0 8px;
+    color: #003060;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  
+  .profile-page-heading p:last-child {
+    color: #64748B;
+    font-size: 13px;
+  }
+  
+  /* Profile Card */
+  
+  .profile-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 24px;
+    max-width: 1000px;
+  }
+  
+  /* Company Header */
+  
+  .profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  
+  .profile-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: #003060;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  
+  .profile-card-header h3 {
+    margin: 0 0 6px;
+    color: #003060;
+    font-size: 18px;
+  }
+  
+  .profile-card-header p {
+    margin: 0;
+    color: #64748B;
+    font-size: 12px;
+  }
+  
+  /* Profile Fields */
+  
+  .profile-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  
+  .profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  
+  .profile-field label {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .profile-field-value {
+    padding: 12px 14px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    color: #003060;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  
+  /* Edit Inputs */
+  
+  .profile-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #003060;
+    font-size: 13px;
+    outline: none;
+  }
+  
+  .profile-field input:focus {
+    border-color: #0F766E;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  }
+  
+  /* Buttons */
+  
+  .profile-primary-button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #0F766E;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .profile-primary-button:hover {
+    background: #115E59;
+  }
+  
+  .profile-cancel-button {
+    padding: 11px 18px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .profile-cancel-button:hover {
+    background: #F1F5F9;
+  }
+  
+  .profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #E2E8F0;
+  }
+  
+  /* Success Message */
+  
+  .profile-success-message {
+    max-width: 1000px;
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border: 1px solid #99F6E4;
+    border-radius: 6px;
+    background: #F0FDFA;
+    color: #0F766E;
+    font-size: 13px;
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 768px) {
+    .supplier-profile-page {
+      padding: 16px;
+    }
+  
+    .profile-page-heading {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .profile-card {
+      padding: 18px;
+    }
+  
+    .profile-fields-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  
+    .profile-form-actions {
+      flex-wrap: wrap;
+    }
+  }
+  
+  .profile-card + .profile-card {
+    margin-top: 18px;
+  }
+
+  .profile-card-header h3 {
+    margin: 0;
+  }
+
+  .profile-field-value {
+    margin: 0;
+    white-space: pre-wrap;
+  }

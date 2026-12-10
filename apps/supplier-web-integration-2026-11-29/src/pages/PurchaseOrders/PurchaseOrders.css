@@ -1,0 +1,412 @@
+
+/* BuyLink Supplier - Purchase Orders */
+
+.po-page {
+    width: 100%;
+    padding: 24px;
+    color: #1e293b;
+  }
+  
+  .po-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  
+  .po-breadcrumb {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0 0 10px;
+  }
+  
+  .po-heading h2 {
+    color: #003060;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  
+  .po-heading p {
+    color: #64748b;
+    font-size: 14px;
+  }
+  
+  /* Tabs */
+  
+  .po-tabs {
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+  }
+  
+  .po-tabs button {
+    padding: 12px 18px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .po-tabs button:hover {
+    color: #0f766e;
+  }
+  
+  .po-tabs button.active {
+    color: #0f766e;
+    border-bottom-color: #0f766e;
+  }
+  
+  /* Main Card */
+  
+  .po-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 48, 96, 0.04);
+  }
+  
+  /* Search and Filter */
+  
+  .po-toolbar {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  
+  .po-toolbar input,
+  .po-toolbar select {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+  }
+  
+  .po-toolbar input {
+    width: 320px;
+    max-width: 100%;
+  }
+  
+  .po-toolbar select {
+    min-width: 170px;
+  }
+  
+  .po-toolbar input:focus,
+  .po-toolbar select:focus,
+  .po-reject-label textarea:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+  }
+  
+  /* Table */
+  
+  .po-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .po-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+  }
+  
+  .po-table thead {
+    background: #f1f5f9;
+  }
+  
+  .po-table th {
+    padding: 15px 14px;
+    color: #003060;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  
+  .po-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    vertical-align: middle;
+  }
+  
+  .po-table tbody tr:hover {
+    background: #f8fafc;
+  }
+  
+  .po-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .po-empty {
+    text-align: center;
+    padding: 35px !important;
+    color: #64748b !important;
+  }
+  
+  /* Status Badges */
+  
+  .po-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  .po-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  
+  .po-status.accepted {
+    background: #dcfce7;
+    color: #166534;
+  }
+  
+  .po-status.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  
+  /* Buttons */
+  
+  .po-view-button {
+    background: #e6f4f1;
+    color: #0f766e;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  
+  .po-view-button:hover {
+    background: #cce9e2;
+  }
+  
+  .po-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  
+  .po-actions-left {
+    justify-content: flex-start;
+    margin-top: 22px;
+    margin-bottom: 0;
+  }
+  
+  .po-primary,
+  .po-danger,
+  .po-outline {
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  .po-primary {
+    background: #0f766e;
+    color: #ffffff;
+    border: 1px solid #0f766e;
+  }
+  
+  .po-primary:hover {
+    background: #0b5f58;
+  }
+  
+  .po-danger {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #dc2626;
+  }
+  
+  .po-danger:hover {
+    background: #b91c1c;
+  }
+  
+  .po-outline {
+    background: #ffffff;
+    color: #003060;
+    border: 1px solid #cbd5e1;
+  }
+  
+  .po-outline:hover {
+    background: #f1f5f9;
+  }
+  
+  /* Order Details */
+  
+  .po-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 26px;
+  }
+  
+  .po-details-grid p {
+    margin: 0;
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+  
+  .po-details-grid strong {
+    color: #003060;
+    font-size: 13px;
+  }
+  
+  .po-section-title {
+    color: #003060;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+  
+  /* Response Form */
+  
+  .po-response-info {
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 12px;
+  }
+  
+  .po-reject-label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+    color: #003060;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .po-reject-label textarea {
+    width: 100%;
+    max-width: 650px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    color: #334155;
+    resize: vertical;
+    outline: none;
+  }
+  
+  /* Messages */
+  
+  .po-success {
+    padding: 14px 18px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  
+  .po-error {
+    padding: 14px 18px;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  
+  .po-demo-note {
+    margin-top: 18px;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 900px) {
+    .po-page {
+      padding: 16px;
+    }
+  
+    .po-details-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .po-page {
+      padding: 12px;
+    }
+  
+    .po-heading h2 {
+      font-size: 22px;
+    }
+  
+    .po-card {
+      padding: 16px;
+    }
+  
+    .po-toolbar {
+      flex-direction: column;
+    }
+  
+    .po-toolbar input,
+    .po-toolbar select {
+      width: 100%;
+    }
+  
+    .po-tabs {
+      gap: 4px;
+    }
+  
+    .po-tabs button {
+      padding: 10px;
+      font-size: 12px;
+    }
+  
+    .po-details-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  
+    .po-actions {
+      justify-content: flex-start;
+    }
+  }
+  
+
+  /* Rejected PO Message - Red */
+
+.po-rejected-message {
+    padding: 14px 18px;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }

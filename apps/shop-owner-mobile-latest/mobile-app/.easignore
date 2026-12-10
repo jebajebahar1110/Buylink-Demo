@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+web-build/
+tests/
+*.apk
+
+.env*
+*.jks
+*.keystore
+*.pem
+credentials.json

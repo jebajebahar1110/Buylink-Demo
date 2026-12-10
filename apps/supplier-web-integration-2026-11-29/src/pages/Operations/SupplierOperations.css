@@ -1,0 +1,15 @@
+.supplier-operations h2, .supplier-operations h3 { color: #003060; }
+.supplier-operations h3 { margin-top: 1.2rem; }
+.supplier-operations button { padding: .5rem .85rem; border: 1px solid #b5c3d2; border-radius: .4rem; background: #fff; color: #003060; cursor: pointer; }
+.supplier-operations button[aria-pressed="true"], .supplier-operations button[type="submit"] { background: #003060; color: #fff; }
+.supplier-operations button:disabled { opacity: .6; cursor: default; }
+.supplier-operations label { display: inline-flex; flex-direction: column; gap: .25rem; }
+.supplier-operations input, .supplier-operations select { max-width: 100%; padding: .5rem; border: 1px solid #b5c3d2; border-radius: .4rem; }
+.supplier-operations-controls { display: flex; gap: .6rem; flex-wrap: wrap; align-items: end; margin-block: .8rem; }
+.supplier-operations-scroll { overflow-x: auto; margin-block: .8rem; }
+.supplier-operations table { width: 100%; border-collapse: collapse; background: #fff; }
+.supplier-operations th, .supplier-operations td { padding: .65rem; border-bottom: 1px solid #e2e8f0; text-align: start; }
+.supplier-operations th { background: #eef3f8; }
+.supplier-operations-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap: .85rem; }
+.supplier-operations-cards > section { padding: .85rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .6rem; min-width: 0; }
+.supplier-operations-cards h3 { margin-top: 0; }

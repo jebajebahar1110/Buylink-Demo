@@ -1,0 +1,275 @@
+
+/* ==========================================
+   BuyLink Supplier Web Application
+   Module 10 - Reports & Analytics
+========================================== */
+
+/* Main Page */
+
+.reports-page {
+    width: 100%;
+    padding: 24px;
+    color: #1e293b;
+    box-sizing: border-box;
+  }
+  
+  /* Page Heading */
+  
+  .reports-heading {
+    margin-bottom: 22px;
+  }
+  
+  .reports-heading h2 {
+    margin: 0 0 8px;
+    color: #003060;
+    font-size: 25px;
+    font-weight: 700;
+  }
+  
+  .reports-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+  }
+  
+  /* Navigation Tabs */
+  
+  .reports-tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 22px;
+    overflow-x: auto;
+  }
+  
+  .reports-tabs button {
+    flex-shrink: 0;
+    padding: 13px 4px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  
+  .reports-tabs button:hover {
+    color: #0f766e;
+  }
+  
+  .reports-tabs button.active {
+    color: #0f766e;
+    border-bottom-color: #0f766e;
+  }
+  
+  /* Main Content */
+  
+  .reports-content {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(0, 48, 96, 0.04);
+  }
+  
+  /* Date Filter and Export */
+  
+  .reports-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+  }
+  
+  .reports-toolbar select {
+    min-width: 145px;
+    padding: 10px 13px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    color: #334155;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+  }
+  
+  .reports-toolbar select:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  }
+  
+  .reports-export-button {
+    padding: 10px 22px;
+    background: #ffffff;
+    border: 1px solid #0f766e;
+    border-radius: 7px;
+    color: #0f766e;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .reports-export-button:hover {
+    background: #0f766e;
+    color: #ffffff;
+  }
+  
+  /* Summary Cards */
+  
+  .reports-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .reports-summary-card {
+    padding: 18px 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    min-width: 0;
+    transition: box-shadow 0.2s ease;
+  }
+  
+  .reports-summary-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 48, 96, 0.08);
+  }
+  
+  .reports-summary-card span {
+    display: block;
+    margin-bottom: 9px;
+    color: #64748b;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  
+  .reports-summary-card h3 {
+    margin: 0;
+    color: #003060;
+    font-size: 25px;
+    font-weight: 700;
+  }
+  
+  /* Bar Chart Container */
+  
+  .reports-chart-card {
+    width: 100%;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+  
+  /* Teal Bar Chart */
+  
+  .reports-chart {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    width: 100%;
+    height: 230px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .reports-chart-column {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+  }
+  
+  .reports-chart-bar {
+    width: 100%;
+    height: 0;
+    background: #14b8a6;
+    border-radius: 3px 3px 0 0;
+    transition: background 0.2s ease;
+  }
+  
+  .reports-chart-bar:hover {
+    background: #0f766e;
+  }
+  
+  /* Demo Data Notice */
+  
+  .reports-demo-note {
+    margin: 18px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  
+  /* Responsive Design */
+  
+  @media (max-width: 1100px) {
+    .reports-summary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .reports-tabs {
+      gap: 16px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .reports-page {
+      padding: 16px;
+    }
+  
+    .reports-heading h2 {
+      font-size: 21px;
+    }
+  
+    .reports-content {
+      padding: 16px;
+    }
+  
+    .reports-chart {
+      height: 190px;
+      gap: 8px;
+    }
+  
+    .reports-chart-card {
+      padding: 12px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .reports-page {
+      padding: 12px;
+    }
+  
+    .reports-summary-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  
+    .reports-toolbar {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  
+    .reports-toolbar select,
+    .reports-export-button {
+      width: 100%;
+    }
+  
+    .reports-chart {
+      height: 160px;
+      gap: 5px;
+    }
+  
+    .reports-summary-card {
+      padding: 14px;
+    }
+  }
+  

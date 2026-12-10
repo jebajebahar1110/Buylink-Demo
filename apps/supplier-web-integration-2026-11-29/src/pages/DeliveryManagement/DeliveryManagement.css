@@ -1,0 +1,357 @@
+
+/* BuyLink Supplier - Delivery Management */
+
+.delivery-page {
+    width: 100%;
+    padding: 24px;
+    color: #1e293b;
+  }
+  
+  .delivery-heading {
+    margin-bottom: 24px;
+  }
+  
+  .delivery-heading h2 {
+    color: #003060;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  
+  .delivery-heading p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+  }
+  
+  /* Main Card */
+  
+  .delivery-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 48, 96, 0.04);
+  }
+  
+  .delivery-card h3 {
+    color: #003060;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 22px;
+  }
+  
+  /* Search and Filter */
+  
+  .delivery-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  
+  .delivery-toolbar input,
+  .delivery-toolbar select {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+  }
+  
+  .delivery-toolbar input {
+    width: 320px;
+    max-width: 100%;
+  }
+  
+  .delivery-toolbar select {
+    min-width: 170px;
+  }
+  
+  .delivery-toolbar input:focus,
+  .delivery-toolbar select:focus,
+  .delivery-form input:focus,
+  .delivery-form select:focus,
+  .delivery-form textarea:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+  }
+  
+  /* Delivery Table */
+  
+  .delivery-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .delivery-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+  }
+  
+  .delivery-table thead {
+    background: #f1f5f9;
+  }
+  
+  .delivery-table th {
+    padding: 15px 14px;
+    color: #003060;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  
+  .delivery-table td {
+    padding: 16px 14px;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  
+  .delivery-table tbody tr:hover {
+    background: #f8fafc;
+  }
+  
+  .delivery-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .delivery-empty {
+    padding: 35px !important;
+    text-align: center;
+    color: #64748b !important;
+  }
+  
+  /* Delivery Status Badges */
+  
+  .delivery-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  .delivery-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  
+  .delivery-status.scheduled {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  
+  .delivery-status.in-transit {
+    background: #e0e7ff;
+    color: #4338ca;
+  }
+  
+  .delivery-status.delivered {
+    background: #dcfce7;
+    color: #166534;
+  }
+  
+  /* Buttons */
+  
+  .delivery-view-button {
+    background: #e6f4f1;
+    color: #0f766e;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  
+  .delivery-view-button:hover {
+    background: #cce9e2;
+  }
+  
+  .delivery-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  
+  .delivery-primary,
+  .delivery-outline {
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  .delivery-primary {
+    background: #0f766e;
+    color: #ffffff;
+    border: 1px solid #0f766e;
+  }
+  
+  .delivery-primary:hover {
+    background: #0b5f58;
+  }
+  
+  .delivery-outline {
+    background: #ffffff;
+    color: #003060;
+    border: 1px solid #cbd5e1;
+  }
+  
+  .delivery-outline:hover {
+    background: #f1f5f9;
+  }
+  
+  /* Delivery Details */
+  
+  .delivery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 10px;
+  }
+  
+  .delivery-details-grid p {
+    margin: 0;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+  
+  .delivery-details-grid strong {
+    color: #003060;
+    font-size: 13px;
+  }
+  
+  /* Delivery Forms */
+  
+  .delivery-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 650px;
+  }
+  
+  .delivery-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #003060;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .delivery-form input,
+  .delivery-form select,
+  .delivery-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font: inherit;
+    outline: none;
+  }
+  
+  .delivery-form textarea {
+    resize: vertical;
+  }
+  
+  .delivery-form input[type="file"] {
+    cursor: pointer;
+  }
+  
+  /* Messages */
+  
+  .delivery-success {
+    padding: 14px 18px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  
+  .delivery-error {
+    padding: 14px 18px;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  
+  .delivery-demo-note {
+    margin-top: 18px;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 900px) {
+    .delivery-page {
+      padding: 16px;
+    }
+  
+    .delivery-details-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .delivery-page {
+      padding: 12px;
+    }
+  
+    .delivery-heading h2 {
+      font-size: 22px;
+    }
+  
+    .delivery-card {
+      padding: 16px;
+    }
+  
+    .delivery-toolbar {
+      flex-direction: column;
+    }
+  
+    .delivery-toolbar input,
+    .delivery-toolbar select {
+      width: 100%;
+    }
+  
+    .delivery-details-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  
+    .delivery-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .delivery-primary,
+    .delivery-outline {
+      width: 100%;
+    }
+  }
+  

@@ -1,0 +1,490 @@
+
+/* ==========================================
+   BuyLink - Quotation Requests Management
+   ========================================== */
+
+   .quotation-page {
+    width: 100%;
+    min-height: 100%;
+    padding: 24px;
+    background: #f8fafc;
+    color: #1e293b;
+    box-sizing: border-box;
+  }
+  
+  /* Page Heading */
+  
+  .quotation-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  
+  .quotation-breadcrumb {
+    margin: 0 0 5px;
+    font-size: 12px;
+    color: #64748b;
+  }
+  
+  .quotation-heading h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #003060;
+  }
+  
+  /* Requests / Submitted Quotations Tabs */
+  
+  .quotation-tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .quotation-tabs button {
+    padding: 12px 4px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .quotation-tabs button.active {
+    color: #0f766e;
+    border-bottom-color: #0f766e;
+  }
+  
+  .quotation-tabs button:hover {
+    color: #0f766e;
+  }
+  
+  /* Main White Card */
+  
+  .quotation-card {
+    padding: 22px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  
+  /* Search and Filters */
+  
+  .quotation-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .quotation-toolbar input,
+  .quotation-toolbar select {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+  }
+  
+  .quotation-toolbar input {
+    width: 250px;
+    max-width: 100%;
+  }
+  
+  .quotation-toolbar select {
+    min-width: 150px;
+  }
+  
+  .quotation-toolbar input:focus,
+  .quotation-toolbar select:focus,
+  .quotation-form input:focus,
+  .quotation-form textarea:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+  }
+  
+  /* Table */
+  
+  .quotation-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .quotation-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+  }
+  
+  .quotation-table thead {
+    background: #f1f5f9;
+  }
+  
+  .quotation-table th {
+    padding: 13px 14px;
+    color: #475569;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .quotation-table td {
+    padding: 13px 14px;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  
+  .quotation-table tbody tr:hover {
+    background: #f8fafc;
+  }
+  
+  .quotation-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .quotation-empty {
+    padding: 30px !important;
+    color: #64748b !important;
+    text-align: center;
+  }
+  
+  /* Status Badges */
+  
+  .quotation-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  .quotation-status.new {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  
+  .quotation-status.quoted,
+  .quotation-status.accepted {
+    background: #dcfce7;
+    color: #166534;
+  }
+  
+  .quotation-status.closed,
+  .quotation-status.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  
+  .quotation-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  
+  /* View Link */
+  
+  .quotation-link {
+    padding: 4px 2px;
+    background: transparent;
+    border: none;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .quotation-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+  }
+  
+  /* Action Buttons */
+  
+  .quotation-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  
+  .quotation-actions-left {
+    justify-content: flex-start;
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+  
+  .quotation-actions-center {
+    justify-content: center;
+    margin-top: 18px;
+    margin-bottom: 0;
+  }
+  
+  .quotation-primary,
+  .quotation-outline {
+    min-height: 38px;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  .quotation-primary {
+    border: 1px solid #0f766e;
+    background: #0f766e;
+    color: #ffffff;
+  }
+  
+  .quotation-primary:hover {
+    background: #115e59;
+  }
+  
+  .quotation-outline {
+    border: 1px solid #0f766e;
+    background: #ffffff;
+    color: #0f766e;
+  }
+  
+  .quotation-outline:hover {
+    background: #f0fdfa;
+  }
+  
+  /* RFQ Details and Review Details */
+  
+  .quotation-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding: 20px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+  }
+  
+  .quotation-details-grid p {
+    margin: 0;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+  
+  .quotation-details-grid strong {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .quotation-section-title {
+    margin: 20px 0 14px;
+    color: #003060;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  
+  /* Create Quotation Form */
+  
+  .quotation-form {
+    width: 100%;
+  }
+  
+  .quotation-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  
+  .quotation-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .quotation-form input,
+  .quotation-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+  }
+  
+  .quotation-form input {
+    min-height: 40px;
+  }
+  
+  .quotation-form input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: default;
+  }
+  
+  .quotation-form textarea {
+    min-height: 85px;
+    resize: vertical;
+  }
+  
+  .quotation-form .quotation-table input {
+    min-width: 110px;
+    max-width: 160px;
+  }
+  
+  .quotation-remarks {
+    margin-top: 18px;
+  }
+  
+  .quotation-total {
+    margin: 18px 0 24px;
+    text-align: right;
+    color: #003060;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  
+  /* Error Message */
+  
+  .quotation-error {
+    padding: 12px 16px;
+    margin: 0 0 18px;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+  }
+  
+  /* Submission Confirmation */
+  
+  .quotation-confirmation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    text-align: center;
+  }
+  
+  .quotation-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 32px;
+    font-weight: 700;
+  }
+  
+  .quotation-confirmation h3 {
+    margin: 0 0 10px;
+    color: #003060;
+    font-size: 19px;
+  }
+  
+  .quotation-confirmation p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+  }
+  
+  /* Demo Note */
+  
+  .quotation-demo-note {
+    margin-top: 16px;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  
+  /* Responsive Design */
+  
+  @media (max-width: 1024px) {
+    .quotation-page {
+      padding: 18px;
+    }
+  
+    .quotation-details-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .quotation-page {
+      padding: 14px;
+    }
+  
+    .quotation-heading h2 {
+      font-size: 20px;
+    }
+  
+    .quotation-card {
+      padding: 15px;
+    }
+  
+    .quotation-tabs {
+      gap: 16px;
+    }
+  
+    .quotation-tabs button {
+      font-size: 12px;
+    }
+  
+    .quotation-toolbar {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  
+    .quotation-toolbar input,
+    .quotation-toolbar select {
+      width: 100%;
+    }
+  
+    .quotation-form-grid,
+    .quotation-details-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .quotation-actions {
+      justify-content: flex-start;
+    }
+  
+    .quotation-table {
+      min-width: 650px;
+    }
+  
+    .quotation-confirmation {
+      min-height: 220px;
+    }
+  }
+  

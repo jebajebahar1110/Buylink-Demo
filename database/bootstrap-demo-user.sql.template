@@ -1,0 +1,12 @@
+CREATE DATABASE IF NOT EXISTS `buylink_dev_test`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+CREATE USER 'buylink_demo_app'@'127.0.0.1'
+  IDENTIFIED BY '__APP_PASSWORD__';
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+  ON `buylink_dev_test`.*
+  TO 'buylink_demo_app'@'127.0.0.1';
+
+FLUSH PRIVILEGES;

@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "BuyLink",
+    "slug": "buylink-shop-owner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/buylink-icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/images/buylink-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.buylink.shopowner",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/buylink-icon.png"
+      },
+      "splash": {
+        "image": "./assets/images/buylink-logo.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#FFFFFF"
+      },
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 3
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "./plugins/withPreviewCleartextTraffic"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "af1b8420-bc46-4f87-ab03-82524ed85177"
+      }
+    },
+    "owner": "jeba1110s-team"
+  }
+}

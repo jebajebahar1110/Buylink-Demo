@@ -1,0 +1,3362 @@
+
+/* =================================
+   BUYLINK ADMIN DASHBOARD
+================================= */
+
+.dashboard-layout {
+  min-height: 100vh;
+  display: flex;
+  background: #f4f6fa;
+}
+
+/* Sidebar */
+
+.dashboard-sidebar {
+  width: 255px;
+  min-height: 100vh;
+  background: #123b66;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 25px 16px 18px;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-logo {
+  width: 42px;
+  height: 42px;
+  background: #ffffff;
+  color: #123b66;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.sidebar-brand h2 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.sidebar-brand span {
+  font-size: 11px;
+  color: #cbdcf0;
+}
+
+.sidebar-menu {
+  flex: 1;
+  padding-top: 20px;
+}
+
+.menu-group {
+  margin-bottom: 25px;
+}
+
+.menu-heading {
+  color: #a9c1dc;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  margin-bottom: 5px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: #e1eaf5;
+}
+
+.sidebar-link.active {
+  background: #ffffff;
+  color: #123b66;
+  font-weight: bold;
+}
+
+.sidebar-link-disabled {
+  opacity: 0.85;
+}
+
+.menu-icon {
+  width: 20px;
+  font-size: 17px;
+  text-align: center;
+}
+
+.menu-coming {
+  margin-left: auto;
+  font-size: 9px;
+  color: #cbdcf0;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 8px 0;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-avatar,
+.header-avatar {
+  width: 36px;
+  height: 36px;
+  background: #dbeafe;
+  color: #123b66;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.sidebar-footer strong,
+.sidebar-footer span {
+  display: block;
+  font-size: 11px;
+}
+
+.sidebar-footer span {
+  color: #cbdcf0;
+  margin-top: 4px;
+}
+
+/* Main Content */
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-header {
+  height: 82px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 35px;
+}
+
+.dashboard-header h3 {
+  font-size: 19px;
+  color: #172b4d;
+  margin-bottom: 5px;
+}
+
+.dashboard-header p {
+  font-size: 12px;
+  color: #8491a5;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notification-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #475569;
+}
+
+.header-user-info strong,
+.header-user-info span {
+  display: block;
+  font-size: 11px;
+}
+
+.header-user-info span {
+  color: #8491a5;
+  margin-top: 4px;
+}
+
+.dashboard-content {
+  padding: 30px 35px;
+}
+
+/* Welcome Section */
+
+.welcome-section {
+  min-height: 165px;
+  background: linear-gradient(110deg, #123b66, #25649a);
+  border-radius: 12px;
+  padding: 30px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  overflow: hidden;
+  position: relative;
+}
+
+.welcome-label {
+  color: #c5dcf5;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.welcome-section h1 {
+  font-size: 26px;
+  margin: 12px 0 8px;
+}
+
+.welcome-section p {
+  font-size: 13px;
+  color: #dceafa;
+  line-height: 1.6;
+}
+
+.welcome-decoration {
+  font-size: 120px;
+  font-weight: bold;
+  color: rgba(255,255,255,0.10);
+  padding-right: 25px;
+}
+
+/* Statistics */
+
+.statistics-section {
+  margin-top: 30px;
+}
+
+.section-heading h2,
+.panel-heading h2 {
+  font-size: 17px;
+  color: #172b4d;
+  margin-bottom: 6px;
+}
+
+.section-heading p,
+.panel-heading p {
+  font-size: 12px;
+  color: #8491a5;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.stat-card {
+  background: #ffffff;
+  padding: 20px;
+  border: 1px solid #e8edf3;
+  border-radius: 10px;
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-card-top > span {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.stat-icon {
+  width: 37px;
+  height: 37px;
+  background: #eaf2fb;
+  color: #123b66;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.stat-card h3 {
+  font-size: 27px;
+  color: #172b4d;
+  margin-top: 20px;
+}
+
+.stat-card p {
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+/* Bottom Panels */
+
+.dashboard-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.dashboard-panel {
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 10px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-icon {
+  width: 36px;
+  height: 36px;
+  background: #eaf2fb;
+  color: #123b66;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.association-details {
+  margin-top: 20px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.detail-row strong {
+  font-size: 12px;
+  color: #334155;
+  text-align: right;
+}
+
+.empty-activity {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.empty-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #eaf2fb;
+  color: #25649a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.empty-activity h3 {
+  font-size: 14px;
+  color: #334155;
+  margin-bottom: 7px;
+}
+
+.empty-activity p {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.6;
+  max-width: 230px;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+  .statistics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-sidebar {
+    width: 75px;
+    padding: 20px 10px;
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+    padding: 0 0 25px;
+  }
+
+  .sidebar-brand > div:last-child,
+  .menu-heading,
+  .sidebar-link > span:not(.menu-icon),
+  .sidebar-footer > div:last-child {
+    display: none;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    padding: 13px 5px;
+  }
+
+  .sidebar-footer {
+    justify-content: center;
+  }
+
+  .dashboard-header {
+    padding: 0 18px;
+  }
+
+  .dashboard-content {
+    padding: 22px 18px;
+  }
+
+  .dashboard-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .statistics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-section {
+    padding: 25px 20px;
+  }
+
+  .welcome-section h1 {
+    font-size: 21px;
+  }
+
+  .welcome-decoration {
+    display: none;
+  }
+
+  .header-user-info,
+  .notification-icon {
+    display: none;
+  }
+
+  .dashboard-header h3 {
+    font-size: 16px;
+  }
+
+  .detail-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .detail-row strong {
+    text-align: left;
+  }
+}
+
+
+/* =================================
+   BUYLINK LOGIN PAGE
+================================= */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #eef4fb, #dce8f5);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 45px rgba(18, 59, 102, 0.12);
+}
+
+.login-brand {
+  background: linear-gradient(120deg, #123b66, #25649a);
+  padding: 35px 25px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+  background: #ffffff;
+  color: #123b66;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.login-brand h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.login-brand p {
+  font-size: 12px;
+  color: #dceafa;
+}
+
+.login-content {
+  padding: 35px;
+}
+
+.login-content h2 {
+  font-size: 24px;
+  color: #172b4d;
+  margin-bottom: 8px;
+}
+
+.login-description {
+  font-size: 13px;
+  color: #8491a5;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dbe3ed;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #25649a;
+  box-shadow: 0 0 0 3px rgba(37, 100, 154, 0.10);
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+}
+
+.remember-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #64748b;
+}
+
+.login-options a {
+  color: #25649a;
+  font-weight: 600;
+}
+
+.login-button {
+  height: 47px;
+  border: none;
+  border-radius: 8px;
+  background: #123b66;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.login-button:hover {
+  background: #25649a;
+}
+
+.login-footer {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.page-footer {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 11px;
+  color: #8491a5;
+}
+
+@media (max-width: 480px) {
+  .login-content {
+    padding: 25px 20px;
+  }
+
+  .login-brand {
+    padding: 28px 20px;
+  }
+}
+
+
+/* BuyLink Authentication */
+
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 65px;
+  box-sizing: border-box;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #009c9f;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-error {
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.form-success {
+  padding: 15px;
+  margin: 16px 0;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.auth-back-link {
+  display: block;
+  margin-top: 24px;
+  text-align: center;
+  color: #009c9f;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-back-link:hover {
+  text-decoration: underline;
+}
+
+.login-options {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.login-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* BuyLink Management Screens */
+
+.management-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #062b4f;
+}
+
+.management-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.management-heading h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.management-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.management-card {
+  padding: 24px;
+  border: 1px solid #dce7ee;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(6, 43, 79, 0.04);
+}
+
+.primary-button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #009c9f;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: #007f82;
+}
+
+.secondary-button {
+  padding: 8px 14px;
+  border: 1px solid #dce7ee;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #062b4f;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  background: #eaf7fb;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.management-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.management-search {
+  width: min(100%, 340px);
+  padding: 12px 14px;
+  border: 1px solid #dce7ee;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #062b4f;
+  font: inherit;
+}
+
+.record-count {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.management-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.management-table th {
+  padding: 16px;
+  background: #eaf7fb;
+  color: #062b4f;
+  white-space: nowrap;
+}
+
+.management-table td {
+  padding: 16px;
+  border-bottom: 1px solid #e5edf3;
+}
+
+.management-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.table-empty {
+  height: 140px;
+  text-align: center;
+  color: #64748b;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 22px;
+  font-size: 13px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 43, 79, 0.5);
+}
+
+.management-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 26px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+}
+
+.modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.modal-heading h2 {
+  margin: 0;
+  color: #062b4f;
+  font-size: 21px;
+}
+
+.modal-heading button {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.management-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.management-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dce7ee;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.management-form input:focus,
+.management-search:focus {
+  outline: 2px solid #009c9f;
+  outline-offset: 1px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .management-card {
+    padding: 15px;
+  }
+
+  .management-heading h1 {
+    font-size: 22px;
+  }
+
+  .management-table th,
+  .management-table td {
+    padding: 12px;
+  }
+}
+
+
+/* Role Permission Screens */
+
+.role-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(180px, 1fr)
+  );
+  gap: 16px;
+}
+
+.role-summary-card {
+  padding: 20px;
+  border: 1px solid #dce7ee;
+  border-left: 4px solid #009c9f;
+  border-radius: 10px;
+  background: #f8fcfd;
+}
+
+.role-summary-card span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.role-summary-card h3 {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: #062b4f;
+}
+
+.permission-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.permission-manage {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.permission-view {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.permission-denied {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Workspace Integration */
+
+.development-notice {
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  border: 1px solid #f0d394;
+  border-radius: 8px;
+  background: #fff9e9;
+  color: #805b16;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dashboard-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-menu {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.sidebar-link {
+  text-decoration: none;
+}
+
+.sidebar-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -3px;
+}
+
+.sidebar-link.active {
+  background: #009c9f;
+  color: #ffffff;
+}
+
+.management-heading,
+.dashboard-header {
+  flex-wrap: wrap;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+/* BuyLink Product Supplier Batch */
+
+.filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-row select,
+.management-form select,
+.management-form textarea {
+  padding: 12px 14px;
+  border: 1px solid #dce7ee;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #062b4f;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.management-form select,
+.management-form textarea {
+  width: 100%;
+}
+
+.management-form textarea {
+  resize: vertical;
+}
+
+.danger-button {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.danger-button:hover {
+  background: #b91c1c;
+}
+
+.danger-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* BuyLink Purchasing Workspace */
+
+.purchasing-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.purchasing-toolbar select {
+  padding: 11px 14px;
+  border: 1px solid #dce7ee;
+  border-radius: 8px;
+  color: #062b4f;
+  background: #ffffff;
+  font: inherit;
+  min-width: 145px;
+}
+
+.purchasing-toolbar select:focus {
+  outline: 2px solid #009c9f;
+  outline-offset: 1px;
+}
+
+.operation-empty {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 20px;
+}
+
+.operation-empty strong {
+  color: #062b4f;
+  font-size: 16px;
+}
+
+.operation-empty span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.operation-status {
+  display: inline-flex;
+  align-items: center;
+  background: #eaf7fb;
+  color: #075985;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.purchasing-modal {
+  width: min(760px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.operation-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.operation-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #f8fbfd;
+  border: 1px solid #e2edf2;
+  border-radius: 8px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+
+.operation-detail span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.operation-detail strong {
+  color: #062b4f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.purchasing-modal .management-form {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 20px;
+}
+
+@media (max-width: 640px) {
+  .operation-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .purchasing-toolbar select {
+    width: 100%;
+  }
+}
+
+
+/* BuyLink Finance Workspace */
+
+.finance-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.finance-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.finance-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e0ebf1;
+  border-top: 4px solid #009c9f;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(6, 43, 79, 0.04);
+  min-width: 0;
+}
+
+.finance-summary-label {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.finance-summary-value {
+  color: #062b4f;
+  font-size: 25px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.finance-summary-card small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.finance-security-note {
+  border-left: 4px solid #009c9f;
+  background: #eaf7fb;
+  border-radius: 6px;
+  padding: 15px 18px;
+  color: #325670;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.finance-workspace .management-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.finance-workspace .management-heading h1 {
+  color: #062b4f;
+}
+
+@media (max-width: 950px) {
+  .finance-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .finance-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-summary-card {
+    padding: 18px;
+  }
+}
+
+
+/* BuyLink Governance Workspace */
+
+.analytics-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.governance-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #eaf7fb;
+  border: 1px solid #d6eaf0;
+  border-left: 4px solid #009c9f;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.governance-banner strong {
+  color: #062b4f;
+  font-size: 16px;
+}
+
+.governance-banner p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 7px 0 0;
+}
+
+.analytics-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.analytics-summary-grid .finance-summary-card {
+  padding: 20px;
+}
+
+.analytics-summary-grid .finance-summary-value {
+  font-size: 22px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 0 22px;
+  border-bottom: 1px solid #e2edf2;
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  color: #ffffff;
+  background: #062b4f;
+  border: 4px solid #eaf7fb;
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.profile-header h2 {
+  margin: 0;
+  color: #062b4f;
+  font-size: 23px;
+}
+
+.profile-header p {
+  color: #64748b;
+  margin: 7px 0 0;
+  font-size: 14px;
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.profile-success {
+  background: #ecfdf5;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 14px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.settings-section {
+  min-width: 0;
+}
+
+.settings-section h2 {
+  color: #062b4f;
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+
+.settings-section > p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.settings-values {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e8eff4;
+  font-size: 13px;
+}
+
+.settings-row:last-child {
+  border-bottom: 0;
+}
+
+.settings-row span {
+  color: #64748b;
+}
+
+.settings-row strong {
+  color: #062b4f;
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .analytics-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .analytics-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-header {
+    flex-wrap: wrap;
+  }
+
+  .profile-actions button {
+    width: 100%;
+  }
+
+  .settings-row {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .settings-row strong {
+    text-align: left;
+  }
+}
+
+
+/* BuyLink Dedicated Workflow Tools */
+
+.workflow-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.workflow-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.workflow-heading h2 {
+  color: #062b4f;
+  font-size: 19px;
+  margin: 0 0 7px;
+  font-weight: 700;
+}
+
+.workflow-heading p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.workflow-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.workflow-grid,
+.workflow-grid.workflow-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.workflow-form input:not([type="checkbox"]),
+.workflow-form select,
+.workflow-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: #ffffff;
+  color: #062b4f;
+  border: 1px solid #dce7ee;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+.workflow-form input:focus,
+.workflow-form select:focus,
+.workflow-form textarea:focus {
+  outline: 2px solid #009c9f;
+  outline-offset: 1px;
+}
+
+.workflow-fieldset {
+  border: 1px solid #dce7ee;
+  border-radius: 10px;
+  padding: 18px;
+  min-width: 0;
+  margin: 0;
+}
+
+.workflow-fieldset legend {
+  color: #062b4f;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+.workflow-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-bottom: 1px solid #e7eff4;
+  cursor: pointer;
+}
+
+.workflow-option:last-child {
+  border-bottom: 0;
+}
+
+.workflow-option input {
+  accent-color: #009c9f;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.workflow-option div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.workflow-option strong {
+  color: #062b4f;
+  font-size: 14px;
+}
+
+.workflow-option small,
+.workflow-muted {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.workflow-valid,
+.workflow-warning {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.workflow-valid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.workflow-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.comparison-table tbody th {
+  background: #f1f8fb;
+  color: #062b4f;
+  text-align: left;
+  padding: 16px;
+  border-bottom: 1px solid #e2edf2;
+  font-size: 13px;
+}
+
+.comparison-table td {
+  min-width: 145px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .workflow-grid,
+  .workflow-grid.workflow-form {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-heading .primary-button {
+    width: 100%;
+  }
+
+  .workflow-fieldset {
+    padding: 12px;
+  }
+}
+
+
+/* BuyLink Advanced Management Forms */
+
+.workflow-input-group {
+  min-width: 0;
+}
+
+.workflow-input-group label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #062b4f;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.workflow-input-group input,
+.workflow-input-group select,
+.workflow-input-group textarea {
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+}
+
+.workflow-input-group small {
+  display: block;
+  margin-top: 7px;
+}
+
+.workflow-input-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.workflow-input-group input:disabled,
+.workflow-input-group select:disabled,
+.workflow-input-group textarea:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.workflow-card .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.management-page > .workflow-card {
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .workflow-card .modal-actions {
+    flex-direction: column;
+  }
+
+  .workflow-card .modal-actions button {
+    width: 100%;
+  }
+}
+
+
+/* BuyLink Final Workflow Analytics */
+
+.analytics-chart-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-height: 230px;
+  padding: 20px;
+  border: 1px dashed #dce7ee;
+  border-radius: 10px;
+  background: #f8fbfd;
+  text-align: center;
+}
+
+.analytics-chart-empty strong {
+  color: #062b4f;
+  font-size: 15px;
+}
+
+.analytics-chart-empty p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.chart-empty-symbol {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  height: 55px;
+  opacity: 0.65;
+}
+
+.chart-empty-symbol span {
+  width: 13px;
+  background: #c8e0e8;
+  border-radius: 4px 4px 0 0;
+}
+
+.chart-empty-symbol span:nth-child(1) {
+  height: 24px;
+}
+
+.chart-empty-symbol span:nth-child(2) {
+  height: 40px;
+}
+
+.chart-empty-symbol span:nth-child(3) {
+  height: 32px;
+}
+
+.chart-empty-symbol span:nth-child(4) {
+  height: 55px;
+}
+
+.analytics-bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 12px 0;
+}
+
+.analytics-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.analytics-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.analytics-bar-label strong {
+  color: #062b4f;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.analytics-bar-label span {
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-bar-track {
+  height: 14px;
+  overflow: hidden;
+  background: #eaf7fb;
+  border-radius: 8px;
+}
+
+.analytics-bar-fill {
+  height: 100%;
+  background: #009c9f;
+  border-radius: 8px;
+  transition: width 0.25s ease;
+}
+
+.analytics-bar-fill.negative {
+  background: #dc2626;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.workflow-card .readonly-notice {
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analytics-bar-fill {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .analytics-chart-empty {
+    min-height: 180px;
+  }
+
+  .analytics-bar-label {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* BuyLink Dashboard Refinement */
+
+.bl-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+  width: 100%;
+}
+
+.bl-welcome {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 155px;
+  padding: 30px 34px;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #062b4f, #21618b);
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.bl-welcome-role {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #c3e6f0;
+}
+
+.bl-welcome h1 {
+  color: #ffffff;
+  margin: 0 0 12px;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.bl-welcome p {
+  max-width: 620px;
+  margin: 0;
+  color: #e4f4fa;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.bl-welcome-brand {
+  font-size: 105px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.10);
+  padding-left: 25px;
+  user-select: none;
+}
+
+.bl-section-heading {
+  margin-bottom: 18px;
+}
+
+.bl-section-heading h2 {
+  color: #062b4f;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.bl-section-heading p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.bl-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bl-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 148px;
+  min-width: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  text-decoration: none;
+  background: #ffffff;
+  color: #062b4f;
+  border: 1px solid #e0e9ef;
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bl-metric-card:hover {
+  border-color: #009c9f;
+  box-shadow: 0 5px 16px rgba(6, 43, 79, 0.08);
+  color: #062b4f;
+}
+
+.bl-metric-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bl-metric-icon,
+.bl-quick-icon,
+.bl-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #eaf7fb;
+  color: #075985;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.bl-metric-card > strong {
+  color: #062b4f;
+  font-size: 27px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.bl-metric-card > small {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.bl-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bl-quick-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  min-width: 0;
+  min-height: 62px;
+  box-sizing: border-box;
+  color: #062b4f;
+  background: #f8fbfd;
+  border: 1px solid #e2ebf1;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.bl-quick-link:hover {
+  background: #eaf7fb;
+  border-color: #009c9f;
+  color: #062b4f;
+}
+
+.bl-quick-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.bl-quick-arrow {
+  color: #009c9f;
+  font-size: 19px;
+}
+
+.bl-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 165px;
+  padding: 25px;
+  text-align: center;
+}
+
+.bl-empty-state strong {
+  color: #062b4f;
+  font-size: 14px;
+}
+
+.bl-empty-state p {
+  max-width: 330px;
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.bl-activity-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bl-activity-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e0e9ef;
+  font-size: 13px;
+}
+
+.bl-activity-row small {
+  color: #64748b;
+}
+
+.bl-dashboard a:focus-visible {
+  outline: 2px solid #009c9f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1150px) {
+  .bl-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bl-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .bl-metrics-grid,
+  .bl-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bl-welcome {
+    padding: 24px;
+  }
+
+  .bl-welcome h1 {
+    font-size: 23px;
+  }
+
+  .bl-welcome-brand {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-quick-link,
+  .bl-metric-card {
+    transition: none;
+  }
+}
+
+
+/* BuyLink Final Common Layout */
+
+.bl-shell {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.bl-shell .dashboard-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+  min-width: 250px;
+  height: 100vh;
+  height: 100dvh;
+  padding: 20px 16px 16px;
+  background: #062b4f;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.bl-shell .sidebar-brand {
+  flex-shrink: 0;
+}
+
+.bl-sidebar-role {
+  padding: 10px 12px;
+  margin: 6px 0 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 7px;
+  color: #c9e7f2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.bl-shell .sidebar-menu {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #52728e transparent;
+  padding-right: 4px;
+}
+
+.bl-shell .menu-group {
+  margin-bottom: 18px;
+}
+
+.bl-shell .menu-heading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #a9c9e3;
+  margin: 0 0 9px;
+  padding-left: 10px;
+}
+
+.bl-shell .sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  border-radius: 7px;
+  color: #e6f1fa;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.bl-shell .sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bl-shell .sidebar-link.active {
+  background: #009c9f;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.bl-shell .menu-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 20px;
+  font-size: 16px;
+}
+
+.bl-sidebar-bottom {
+  flex-shrink: 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.bl-shell .sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 14px;
+  margin: 0;
+}
+
+.bl-shell .sidebar-footer strong {
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.bl-shell .sidebar-footer span {
+  color: #b7d2e9;
+  font-size: 10px;
+}
+
+.bl-shell .sidebar-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  border-radius: 7px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bl-shell .sidebar-logout:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bl-shell .dashboard-main {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+}
+
+.bl-shell .dashboard-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  min-height: 76px;
+  padding: 16px 28px;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e9ef;
+  box-sizing: border-box;
+}
+
+.bl-header-start,
+.bl-header-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bl-header-profile {
+  text-decoration: none;
+  color: #062b4f;
+}
+
+.bl-shell .header-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid #dce7ee;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #062b4f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bl-shell .header-logout:hover {
+  background: #eaf7fb;
+  border-color: #009c9f;
+}
+
+.bl-shell .dashboard-content {
+  min-width: 0;
+  padding: 26px 28px;
+  box-sizing: border-box;
+}
+
+.bl-shell .development-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: 1px solid #f3d38c;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.bl-governance-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: #eaf7fb;
+  border-left: 4px solid #009c9f;
+  border-radius: 8px;
+  padding: 15px 18px;
+  margin-bottom: 20px;
+}
+
+.bl-governance-notice strong {
+  color: #062b4f;
+  font-size: 13px;
+}
+
+.bl-governance-notice p {
+  color: #42637c;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+
+.bl-readonly-badge {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #d8edf5;
+  color: #075985;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.bl-mobile-menu,
+.bl-mobile-backdrop {
+  display: none;
+}
+
+.bl-shell button:focus-visible,
+.bl-shell a:focus-visible {
+  outline: 2px solid #009c9f;
+  outline-offset: 3px;
+}
+
+.bl-shell .table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+
+  .bl-shell .dashboard-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 110;
+    width: min(280px, 85vw);
+    min-width: 0;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .bl-shell .dashboard-sidebar.bl-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .bl-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(6, 43, 79, 0.50);
+    border: none;
+  }
+
+  .bl-mobile-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #dce7ee;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #062b4f;
+    cursor: pointer;
+    font-size: 20px;
+  }
+
+  .bl-shell .dashboard-content {
+    padding: 20px;
+  }
+
+  .bl-shell .dashboard-header {
+    padding: 13px 20px;
+  }
+
+}
+
+@media (max-width: 550px) {
+
+  .bl-shell .dashboard-content {
+    padding: 14px;
+  }
+
+  .bl-shell .dashboard-header {
+    padding: 12px 14px;
+  }
+
+  .bl-shell .header-user-info {
+    display: none;
+  }
+
+  .bl-shell .header-user {
+    gap: 7px;
+  }
+
+  .bl-shell .dashboard-header h3 {
+    font-size: 16px;
+  }
+
+  .bl-shell .dashboard-header p {
+    font-size: 10px;
+  }
+
+  .bl-shell .development-notice {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-shell .dashboard-sidebar {
+    transition: none;
+  }
+}
+
+
+/* BuyLink Final Form Refinement */
+
+.bl-shell .dashboard-header h3 {
+  margin: 0 0 5px;
+  line-height: 1.3;
+}
+
+.bl-shell .dashboard-header p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.bl-shell .dashboard-header {
+  height: auto;
+  min-height: 80px;
+}
+
+.bl-status-filter {
+  min-height: 40px;
+  padding: 9px 12px;
+  background: #ffffff;
+  color: #062b4f;
+  border: 1px solid #dce7ee;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.management-form select,
+.management-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 42px;
+}
+
+.management-form textarea {
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.management-form input[readonly] {
+  background: #f8fafc;
+  color: #475569;
+}
+
+.management-form input:focus,
+.management-form select:focus,
+.management-form textarea:focus,
+.bl-status-filter:focus {
+  outline: 2px solid #009c9f;
+  outline-offset: 1px;
+}
+
+.management-modal {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+
+.management-modal .modal-heading > button {
+  padding: 8px 12px;
+  border: 1px solid #dce7ee;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #062b4f;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.management-page {
+  min-width: 0;
+}
+
+.readonly-notice {
+  border-left: 3px solid #009c9f;
+  background: #eaf7fb;
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: #325670;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .management-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .bl-status-filter {
+    width: 100%;
+  }
+
+  .management-heading {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .bl-shell .dashboard-sidebar:not(.bl-sidebar-open) {
+    visibility: hidden;
+  }
+
+  .bl-shell .dashboard-sidebar.bl-sidebar-open {
+    visibility: visible;
+  }
+}
+
+/* BuyLink branded login page */
+.login-page {
+  background: linear-gradient(135deg, #f4fbfd, #e3f2f5);
+}
+
+.login-brand {
+  background: #ffffff;
+  padding: 28px 24px 16px;
+}
+
+.buylink-official-logo {
+  display: block;
+  width: min(240px, 100%);
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.login-brand p {
+  color: #526b7d;
+  margin-top: 10px;
+}
+
+.login-content h2 {
+  color: #0b3555;
+}
+
+.login-button {
+  background: #0b3555;
+}
+
+.login-button:hover {
+  background: #008c88;
+}
+
+.login-options a {
+  color: #008c88;
+}
+
+.login-form .form-group input:focus {
+  border-color: #008c88;
+  box-shadow: 0 0 0 3px rgba(0, 140, 136, 0.12);
+}
+
+.buylink-page-footer {
+  width: min(100%, 440px);
+  margin-top: 16px;
+  text-align: center;
+}
+
+.buylink-footer-image {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+}
+
+.buylink-page-footer p {
+  font-size: 11px;
+  color: #526b7d;
+  margin: 8px 0 0;
+}
+
+/* BuyLink Professional Desktop Login Layout */
+
+@media (min-width: 900px) {
+  .login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1080px;
+    min-height: 620px;
+    border-radius: 22px;
+  }
+
+  .login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 45px;
+    background: linear-gradient(
+      160deg,
+      #eaf7f8,
+      #d9eff3
+    );
+    text-align: center;
+  }
+
+  .buylink-official-logo {
+    width: 230px;
+    max-width: 100%;
+  }
+
+  .brand-tagline {
+    color: #0b3555;
+    font-size: 24px;
+    margin: 8px 0 0;
+  }
+
+  .brand-description {
+    max-width: 340px;
+    color: #526b7d;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .brand-illustration {
+    width: 100%;
+    max-width: 330px;
+    height: auto;
+    margin-top: 16px;
+    border-radius: 14px;
+  }
+
+  .login-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    background: #ffffff;
+  }
+}
+
+@media (max-width: 899px) {
+  .brand-tagline,
+  .brand-description,
+  .brand-illustration {
+    display: none;
+  }
+}
+
+/* BuyLink Accessibility Phase 01 */
+
+.bl-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 9999;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #0b3555;
+  color: #ffffff;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.bl-skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #008c88;
+  outline-offset: 3px;
+}
+
+.login-page button:focus-visible,
+.login-page a:focus-visible,
+.login-page input:focus-visible {
+  outline: 3px solid #007c79;
+  outline-offset: 3px;
+}
+
+#workspace-main-content:focus-visible {
+  outline: 2px solid #008c88;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-skip-link,
+  .login-page button,
+  .login-page input {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* BuyLink Sidebar Branding Phase 02 */
+
+.bl-shell .sidebar-logo.bl-official-logo {
+  width: 64px;
+  height: 52px;
+  flex: 0 0 64px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.bl-official-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bl-shell .sidebar-brand {
+  gap: 10px;
+}
+
+.bl-shell .sidebar-brand h2 {
+  line-height: 1.2;
+}
+
+.bl-shell .sidebar-brand span {
+  line-height: 1.4;
+}
+
+/* BuyLink Responsive Phase 03 */
+
+.bl-shell .dashboard-main,
+.bl-shell .dashboard-content,
+.bl-shell .management-page,
+.bl-shell .admin-dashboard {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bl-shell .sidebar-brand > div:last-child,
+.bl-shell .sidebar-footer > div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bl-shell .sidebar-link > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bl-shell .table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.bl-shell .stat-card,
+.bl-shell .dashboard-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .bl-shell .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bl-shell .dashboard-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .bl-shell .dashboard-sidebar {
+    width: min(280px, 88vw);
+    min-width: 0;
+  }
+
+  .bl-shell .sidebar-brand {
+    justify-content: flex-start;
+  }
+
+  .bl-shell .sidebar-brand > div:last-child,
+  .bl-shell .sidebar-footer > div:last-child,
+  .bl-shell .sidebar-link > span:not(.menu-icon),
+  .bl-shell .menu-heading {
+    display: block;
+  }
+
+  .bl-shell .sidebar-link {
+    justify-content: flex-start;
+    min-height: 44px;
+  }
+
+  .bl-shell .sidebar-footer {
+    justify-content: flex-start;
+  }
+
+  .bl-shell .bl-mobile-menu {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bl-shell .dashboard-header {
+    gap: 12px;
+  }
+
+  .bl-shell .bl-header-start > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .bl-shell .header-user {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 550px) {
+  .bl-shell .dashboard-content {
+    padding: 14px 12px;
+  }
+
+  .bl-shell .dashboard-header {
+    padding: 12px;
+    min-height: 70px;
+  }
+
+  .bl-shell .bl-header-start {
+    flex: 1 1 160px;
+    gap: 8px;
+  }
+
+  .bl-shell .header-user {
+    margin-left: auto;
+  }
+
+  .bl-shell .header-logout {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  .bl-shell .statistics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .bl-shell .welcome-section {
+    padding: 24px 18px;
+  }
+
+  .bl-shell .welcome-section h1 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .bl-shell .welcome-decoration {
+    display: none;
+  }
+
+  .bl-shell .management-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .bl-shell .management-form input,
+  .bl-shell .management-form select,
+  .bl-shell .management-form textarea {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .bl-shell .management-modal {
+    width: calc(100vw - 24px);
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* BuyLink Shared Components Phase 04 */
+
+.bl-shell .management-page button:focus-visible,
+.bl-shell .management-page input:focus-visible,
+.bl-shell .management-page select:focus-visible,
+.bl-shell .management-page textarea:focus-visible,
+.bl-shell .workflow-card button:focus-visible,
+.bl-shell .workflow-card input:focus-visible,
+.bl-shell .workflow-card select:focus-visible,
+.bl-shell .workflow-card textarea:focus-visible {
+  outline: 2px solid #007c79;
+  outline-offset: 3px;
+}
+
+.bl-shell .table-wrapper:focus-visible {
+  outline: 2px solid #007c79;
+  outline-offset: -2px;
+}
+
+.bl-shell .management-search {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bl-shell .management-card,
+.bl-shell .workflow-card,
+.bl-shell .workflow-input-group {
+  min-width: 0;
+}
+
+.bl-shell .form-error {
+  overflow-wrap: anywhere;
+}
+
+.bl-shell .management-form textarea {
+  resize: vertical;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 550px) {
+  .bl-shell .management-heading,
+  .bl-shell .workflow-heading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .bl-shell .management-search {
+    width: 100%;
+  }
+
+  .bl-shell .management-page .table-pagination {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .bl-shell .modal-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .bl-shell .modal-actions button {
+    min-height: 44px;
+    flex: 1 1 120px;
+  }
+
+  .bl-shell .workflow-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bl-shell .management-modal {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+/* BuyLink Frontend Polish Phase 05 */
+
+.bl-shell {
+  --bl-accessible-muted: #475569;
+  --bl-focus-color: #007c79;
+}
+
+.bl-shell .dashboard-content,
+.bl-shell .management-page,
+.bl-shell .workflow-card {
+  min-width: 0;
+}
+
+.bl-shell .dashboard-content h1,
+.bl-shell .management-heading h1,
+.bl-shell .management-heading h2 {
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.bl-shell .dashboard-panel,
+.bl-shell .management-card,
+.bl-shell .stat-card {
+  border-radius: 14px;
+}
+
+.bl-shell .record-count {
+  color: var(--bl-accessible-muted);
+  line-height: 1.5;
+}
+
+.bl-shell .management-table td {
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.bl-shell .management-table th {
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.bl-shell .management-table td,
+.bl-shell .management-table th {
+  overflow-wrap: anywhere;
+}
+
+.bl-shell button,
+.bl-shell input,
+.bl-shell select,
+.bl-shell textarea {
+  font-family: inherit;
+}
+
+.bl-shell button:focus-visible,
+.bl-shell a:focus-visible,
+.bl-shell input:focus-visible,
+.bl-shell select:focus-visible,
+.bl-shell textarea:focus-visible {
+  outline: 3px solid var(--bl-focus-color);
+  outline-offset: 3px;
+}
+
+.bl-shell button:disabled {
+  cursor: not-allowed;
+}
+
+.bl-shell .sidebar-link:focus-visible {
+  outline: 2px solid #99f6e4;
+  outline-offset: -3px;
+}
+
+.bl-shell .form-error {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bl-shell .management-form input,
+.bl-shell .management-form select,
+.bl-shell .management-form textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bl-shell .management-form label {
+  line-height: 1.5;
+}
+
+.bl-shell .management-form textarea {
+  min-height: 90px;
+}
+
+.bl-shell .table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+.bl-shell .management-toolbar {
+  gap: 12px;
+}
+
+.bl-shell .management-modal {
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 900px) {
+  .bl-shell .management-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .bl-shell .management-heading,
+  .bl-shell .management-form {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 550px) {
+  .bl-shell .management-heading h1,
+  .bl-shell .management-heading h2 {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+
+  .bl-shell .management-card,
+  .bl-shell .dashboard-panel {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .bl-shell .management-toolbar > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .bl-shell .management-modal {
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto;
+  }
+
+  .bl-shell .management-form button,
+  .bl-shell .workflow-form button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-shell .sidebar-link,
+  .bl-shell .stat-card,
+  .bl-shell .management-modal,
+  .bl-shell .management-page button {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* BuyLink Accessibility Audit Corrections */
+
+/* Darker teal for text and interactive surfaces. */
+
+.bl-shell .sidebar-link.active,
+.primary-button {
+  background-color: #007475;
+  color: #ffffff;
+}
+
+.primary-button:hover,
+.bl-shell .sidebar-link.active:hover {
+  background-color: #006365;
+  color: #ffffff;
+}
+
+.password-toggle,
+.login-options a,
+.back-to-login {
+  color: #007475;
+}
+
+.login-button:hover {
+  background-color: #007475;
+}
+
+/* Improve contrast on white and light surfaces. */
+
+.bl-shell .dashboard-header p,
+.bl-shell .bl-header-start > div > p,
+.bl-shell .header-user-info span,
+.bl-shell .section-heading p,
+.bl-shell .panel-heading p,
+.bl-shell .stat-card p,
+.bl-shell .empty-activity p,
+.bl-shell .management-heading p,
+.bl-shell .governance-banner p,
+.bl-shell .bl-section-heading p,
+.bl-shell .workflow-heading p,
+.bl-shell .workflow-muted,
+.bl-shell .record-count {
+  color: #475569;
+}
+
+.login-description,
+.login-footer,
+.login-options label {
+  color: #475569;
+}
+
+/* Focusable scrolling containers. */
+
+.table-wrapper[tabindex="0"]:focus-visible {
+  outline: 3px solid #007475;
+  outline-offset: -3px;
+}
+
+/* BuyLink Natural Profile Accessible Name */
+
+@media (max-width: 550px) {
+  .bl-shell .bl-header-profile .header-user-info {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* Standardised Search Clear, Active Filter Chips & Empty Filter Actions */
+
+.bl-search-input-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.bl-search-input-wrap .management-search,
+.bl-search-input-wrap input[type="search"],
+.bl-search-input-wrap input {
+  width: 100%;
+  padding-right: 34px;
+}
+
+.bl-search-clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 18px;
+  line-height: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bl-search-clear-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.bl-search-wrap-compact {
+  flex: 0 1 180px;
+}
+
+.bl-search-wrap-number {
+  flex: 0 1 150px;
+}
+
+.bl-search-wrap-number input[type="number"] {
+  padding-right: 52px;
+}
+
+.bl-search-wrap-number .bl-search-clear-btn {
+  right: 26px;
+}
+
+.bl-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bl-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #e6f4f4;
+  color: #0b4f54;
+  border: 1px solid #99d5d6;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bl-filter-chip-remove {
+  border: 0;
+  background: transparent;
+  color: #0b4f54;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.bl-filter-chip-remove:hover {
+  color: #062f33;
+}
+
+.bl-empty-filter-actions {
+  margin-top: 10px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
