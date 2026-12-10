@@ -3,6 +3,7 @@ param(
     [string]$DbName = 'buylink_dev_test',
     [string]$AppUser = 'buylink_demo_app',
     [string]$AppPassword = '',
+    [string]$BackupPath,
     [switch]$ForceReinit
 )
 
@@ -28,6 +29,7 @@ $logDir = Join-Path $dbRuntime 'logs'
 $runDir = Join-Path $dbRuntime 'run'
 $myIni = Join-Path $dbRuntime 'my.ini'
 $dumpSql = Join-Path $pkgRoot 'database\buylink_dev_test_snapshot.sql'
+if ($BackupPath) { $dumpSql = (Get-Item -LiteralPath $BackupPath -ErrorAction Stop).FullName }
 
 if (-not (Test-Path $dumpSql)) { throw "Missing SQL dump: $dumpSql" }
 
@@ -67,7 +69,7 @@ $iniText = $iniTemplate.
 Write-Utf8NoBom -Path $myIni -Content $iniText
 
 Write-Host "Starting isolated MariaDB on 127.0.0.1:$Port..."
-$proc = Start-Process -FilePath $mdb.Daemon -ArgumentList @("--defaults-file=$myIni", '--standalone') -PassThru -WindowStyle Hidden
+$proc = Start-Process -FilePath $mdb.Daemon -ArgumentList @("--defaults-file=`"$myIni`"", '--standalone') -PassThru -WindowStyle Hidden
 Register-BuyLinkProcess -Name 'mariadb' -ProcessId $proc.Id -Port $Port -ExpectedExecutable $mdb.Daemon -ExpectedArgument $myIni
 
 $ready = $false
@@ -79,23 +81,33 @@ for ($i = 0; $i -lt 30; $i++) {
 if (-not $ready) { throw "Timed out waiting for MariaDB port $Port." }
 
 $listener = @(Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction Stop)
-if ($listener.Count -ne 1 -or $listener[0].OwningProcess -ne $proc.Id) { throw 'Cannot prove ownership of MariaDB listener; import refused.' }
-$identity = & $mdb.Client --no-defaults --host=127.0.0.1 --port=$Port --user=root --batch --raw --skip-column-names -e 'SELECT @@port, @@datadir'
-if ($LASTEXITCODE -ne 0 -or ($identity -replace '\\','/') -notmatch [regex]::Escape(($dataDir -replace '\\','/').TrimEnd('/'))) { throw 'Cannot establish isolated database directory identity; import refused.' }
+if ($listener.Count -ne 1 -or $listener[0].OwningProcess -ne $proc.Id -or $listener[0].LocalAddress -ne '127.0.0.1') { throw 'Cannot prove ownership of the loopback MariaDB listener; import refused.' }
+$identity = & $mdb.Client --no-defaults --protocol=tcp --host=127.0.0.1 --port=$Port --user=root --batch --raw --skip-column-names -e 'SELECT @@port, @@datadir'
+$expectedIdentity = "$Port`t" + ($dataDir -replace '\\','/').TrimEnd('/')
+if ($LASTEXITCODE -ne 0 -or (($identity -replace '\\','/').TrimEnd('/')) -ine $expectedIdentity) { throw 'Cannot establish isolated database directory identity; import refused.' }
 
 try {
     Write-Host "Importing snapshot SQL ($dumpSql) into 127.0.0.1:$Port..."
-    cmd /c "`"$($mdb.Client)`" --no-defaults --host=127.0.0.1 --port=$Port --user=root --default-character-set=utf8mb4 < `"$dumpSql`""
-    if ($LASTEXITCODE -ne 0) { throw "SQL import failed with exit $LASTEXITCODE" }
+    $clientArgs = @('--no-defaults', '--protocol=tcp', '--host=127.0.0.1', "--port=$Port", '--user=root', '--default-character-set=utf8mb4')
+    if ($BackupPath) {
+        # Preserve the source dump's trigger definer using a locked local account.
+        $definerSql = 'CREATE DATABASE IF NOT EXISTS buylink_dev_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER ''buylink''@''localhost'' ACCOUNT LOCK;'
+        & $mdb.Client @clientArgs -e $definerSql
+        if ($LASTEXITCODE -ne 0) { throw 'Could not prepare the isolated schema and trigger definer.' }
+        $clientArgs += @('--binary-mode', '--one-database', "--database=$DbName")
+    }
+    $import = Start-Process -FilePath $mdb.Client -ArgumentList $clientArgs -RedirectStandardInput $dumpSql -RedirectStandardError (Join-Path $logDir 'restore.err.log') -PassThru -Wait -WindowStyle Hidden
+    if ($import.ExitCode -ne 0) { throw "SQL import failed with exit $($import.ExitCode). See the private restore.err.log." }
 
     $escapedPwd = $AppPassword.Replace("'", "''")
     $userTemplate = Get-Content (Join-Path $pkgRoot 'database\bootstrap-demo-user.sql.template') -Raw
     $userSql = $userTemplate.Replace('buylink_dev_test', $DbName).Replace('buylink_demo_app', $AppUser).Replace('__APP_PASSWORD__', $escapedPwd)
+    if ($BackupPath) { $userSql += "`nGRANT TRIGGER, SELECT ON buylink_dev_test.revoked_tokens TO 'buylink'@'localhost';`n" }
     $tmpSql = Join-Path $dbRuntime 'tmp_grant.sql'
     Write-Utf8NoBom -Path $tmpSql -Content $userSql
     try {
-        cmd /c "`"$($mdb.Client)`" --no-defaults --host=127.0.0.1 --port=$Port --user=root --default-character-set=utf8mb4 < `"$tmpSql`""
-        if ($LASTEXITCODE -ne 0) { throw "User creation/grants failed with exit $LASTEXITCODE" }
+        $grant = Start-Process -FilePath $mdb.Client -ArgumentList ($clientArgs | Select-Object -First 6) -RedirectStandardInput $tmpSql -RedirectStandardError (Join-Path $logDir 'grant.err.log') -PassThru -Wait -WindowStyle Hidden
+        if ($grant.ExitCode -ne 0) { throw "User creation/grants failed with exit $($grant.ExitCode). See the private grant.err.log." }
     } finally {
         if (Test-Path $tmpSql) { Remove-Item $tmpSql -Force }
     }
@@ -107,7 +119,7 @@ try {
     $env:DB_USER = $AppUser
     $env:DB_PASSWORD = $AppPassword
     try {
-        & node (Join-Path $PSScriptRoot 'verify-restored-db.js')
+        & node (Join-Path $PSScriptRoot 'verify-restored-db.js') $(if ($BackupPath) { '--external-backup' })
         if ($LASTEXITCODE -ne 0) { throw "Restored DB verification failed with exit $LASTEXITCODE" }
     } finally {
         Remove-Item Env:\DB_HOST,Env:\DB_PORT,Env:\DB_NAME,Env:\DB_USER,Env:\DB_PASSWORD -ErrorAction SilentlyContinue

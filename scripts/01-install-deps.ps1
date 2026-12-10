@@ -1,5 +1,6 @@
 param(
-    [switch]$IncludeMobile
+    [switch]$IncludeMobile,
+    [switch]$MissingOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -8,7 +9,9 @@ $pkgRoot = Get-BuyLinkPackageRoot
 
 Write-Host "=== BuyLink Dependency Installation ===" -ForegroundColor Cyan
 $nodeVer = & node -v
-$npmVer = & npm -v
+if ($LASTEXITCODE -ne 0) { throw 'Node.js version check failed.' }
+$npmVer = & npm.cmd -v
+if ($LASTEXITCODE -ne 0) { throw 'npm.cmd version check failed.' }
 Write-Host "Node: $nodeVer | npm: $npmVer"
 
 $apps = @(
@@ -20,10 +23,11 @@ if ($IncludeMobile) { $apps += 'apps\shop-owner-mobile-latest\mobile-app' }
 
 foreach ($rel in $apps) {
     $dir = Join-Path $pkgRoot $rel
+    if ($MissingOnly -and (Test-Path (Join-Path $dir 'node_modules\.package-lock.json'))) { continue }
     Write-Host "`n---> Installing dependencies via npm ci in $rel ..." -ForegroundColor Yellow
     Push-Location $dir
     try {
-        & npm ci
+        & npm.cmd ci
         if ($LASTEXITCODE -ne 0) { throw "npm ci failed in $rel with exit $LASTEXITCODE" }
     } finally {
         Pop-Location

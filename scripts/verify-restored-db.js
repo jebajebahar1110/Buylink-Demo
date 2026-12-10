@@ -6,8 +6,10 @@ const path = require('node:path');
 
 const backendRoot = path.resolve(__dirname, '..', 'apps', 'backend');
 const envFile = path.join(backendRoot, '.env');
-if (fs.existsSync(envFile) && !process.env.DB_PASSWORD) {
-  require(path.join(backendRoot, 'node_modules', 'dotenv')).config({ path: envFile, override: false });
+const externalBackup = process.argv.includes('--external-backup');
+const useEnvFile = process.argv.includes('--use-env-file');
+if (fs.existsSync(envFile) && (useEnvFile || !process.env.DB_PASSWORD)) {
+  require(path.join(backendRoot, 'node_modules', 'dotenv')).config({ path: envFile, override: useEnvFile });
 }
 
 const { Sequelize } = require(path.join(backendRoot, 'node_modules', 'sequelize'));
@@ -36,7 +38,8 @@ const { Sequelize } = require(path.join(backendRoot, 'node_modules', 'sequelize'
     'SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = :db ORDER BY TABLE_NAME',
     { replacements: { db: dbName } }
   );
-  assert.equal(tables.length, 104, `Expected 104 tables, found ${tables.length}`);
+  if (externalBackup) assert.ok(tables.length >= 104, `Expected at least 104 tables, found ${tables.length}`);
+  else assert.equal(tables.length, 104, `Expected 104 tables, found ${tables.length}`);
 
   let totalRows = 0;
   for (const t of tables) {
@@ -46,7 +49,8 @@ const { Sequelize } = require(path.join(backendRoot, 'node_modules', 'sequelize'
   assert.ok(totalRows >= 1727, `Expected >= 1727 rows, found ${totalRows}`);
 
   const [[mig]] = await seq.query('SELECT COUNT(*) AS cnt FROM sequelizemeta');
-  assert.equal(Number(mig.cnt), 18, `Expected 18 SequelizeMeta rows, found ${mig.cnt}`);
+  if (externalBackup) assert.ok(Number(mig.cnt) >= 18, `Expected at least 18 SequelizeMeta rows, found ${mig.cnt}`);
+  else assert.equal(Number(mig.cnt), 18, `Expected 18 SequelizeMeta rows, found ${mig.cnt}`);
 
   const [cycle63] = await seq.query("SELECT id, cycle_code, status FROM purchasing_cycles WHERE id = 63");
   assert.equal(cycle63.length, 1, 'Missing Cycle #63');

@@ -1,4 +1,4 @@
-param([int]$DbPort=55108,[int]$BackendPort=5000,[int]$AdminPort=5173,[int]$SupplierPort=5174)
+param([int]$DbPort=55108,[int]$BackendPort=5000,[int]$AdminPort=5173,[int]$SupplierPort=5174,[switch]$ExternalBackup)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 $root = Get-BuyLinkPackageRoot
@@ -7,7 +7,9 @@ try {
     $envFile = Join-Path $root 'apps\backend\.env'
     if (-not (Test-Path -LiteralPath $envFile)) { throw 'Backend environment file missing; database identity check skipped.' }
     $env:BUYLINK_EXPECTED_DB_PORT = "$DbPort"
-    & node (Join-Path $PSScriptRoot 'verify-restored-db.js')
+    $verifyArgs = @()
+    if ($ExternalBackup) { $verifyArgs = @('--external-backup', '--use-env-file') }
+    & node (Join-Path $PSScriptRoot 'verify-restored-db.js') @verifyArgs
     if ($LASTEXITCODE -ne 0) { throw "Database identity/record check failed with exit $LASTEXITCODE." }
     Write-Host '[PASS] Database identity and records.'
 } catch { $failed = $true; Write-Warning "[FAIL] Database: $($_.Exception.Message)" } finally { Remove-Item Env:\BUYLINK_EXPECTED_DB_PORT -ErrorAction SilentlyContinue }

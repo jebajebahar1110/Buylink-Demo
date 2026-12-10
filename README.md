@@ -69,6 +69,26 @@ Enter the existing root password from your local `.env` at the prompt. Copy the 
 
 For a blank environment, stop the current stack, keep its `.env` and backups, and use a distinct Compose project name and a new checkout. This creates a separate set of volumes. Setup guards against replacing credentials for an existing project volume. Use different published ports if both stacks will run together. The normal lifecycle never deletes a volume.
 
+## Native Windows demo from an existing backup
+
+Install Git, Node.js 24 with npm, and approved native Windows MariaDB 11.4 or newer, including its database initialization tool. Ensure your PowerShell policy permits the reviewed repository scripts. Put a trusted SQL dump of `buylink_dev_test` at `C:\BuyLink-Backups\buylink_dev_test.sql`. Keep the backup and any demo credential files outside the checkout.
+
+```powershell
+git clone --branch main https://github.com/jebajebahar1110/Buylink-Demo.git
+Set-Location Buylink-Demo
+.\scripts\demo-native.ps1
+```
+
+The launcher looks for MariaDB on `PATH` and in standard Windows install locations, including versioned MariaDB directories on the system drive. Use `-BackupPath` for a different external dump and `-MariaDbBin` or `MARIADB_BIN` for a custom binary directory.
+
+The launcher stages the checkout's tracked files in a private directory under `%LOCALAPPDATA%\BuyLink-NativeDemo`, installs missing dependencies with `npm ci`, and restores the dump once. No migrations or seeders run. The isolated MariaDB listens at `127.0.0.1:55218`, Backend at `http://127.0.0.1:15000/api/v1`, Admin Web at `http://127.0.0.1:15173`, and Supplier Web at `http://127.0.0.1:15174`. Generated `.env` files, credentials, and logs stay in the staged workspace. Existing proof files under `storage/supplier-proofs` are copied when available.
+
+Repeat the same command to reuse the restored data and start any stopped services owned by the staged workspace. Choose new unused ports with `-DbPort`, `-BackendPort`, `-AdminPort`, or `-SupplierPort` when needed. An incomplete restore is kept for inspection, with its private logs under the staged `runtime` folder. Add `-ValidateOnly` to check the backup and port arguments without writing files or starting services.
+
+If Windows blocks a MariaDB executable, use an installation approved by Windows Application Control. If PowerShell rejects a reviewed script as unsigned because the downloaded ZIP marked it as Internet-origin, have the reviewed scripts approved for local execution under your Windows policy.
+
+For Galaxy over USB, use `adb reverse tcp:15000 tcp:15000` and run `npm.cmd start` from the staged mobile directory printed by the launcher. It uses the isolated backend URL. For a previously signed USB APK that still targets device port 5000, use `adb reverse tcp:5000 tcp:15000` only when ready to redirect that handset from its prior backend.
+
 ## Tests
 
 Run `npm ci` in each application before local validation. Backend and both portals use `npm test`. The portals use `npm run build`. Mobile uses `node --test tests/*.test.mjs` and `npx tsc --noEmit`. Its render tests also require Supplier Web dependencies. The GitHub workflow exercises Compose on a fresh runner.

@@ -2,89 +2,95 @@ param(
     [int]$DbPort = 55108,
     [int]$BackendPort = 5000,
     [int]$AdminPort = 5173,
-    [int]$SupplierPort = 5174
+    [int]$SupplierPort = 5174,
+    [switch]$ResumeOwned
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 $pkgRoot = Get-BuyLinkPackageRoot
-$runtimeDir = Join-Path $pkgRoot 'runtime'
 Assert-BuyLinkInspectionAvailable
+$runtimeDir = Join-Path $pkgRoot 'runtime'
 $logDir = Join-Path $runtimeDir 'logs'
+$ownedFile = Join-Path $runtimeDir 'owned-processes.json'
+$backendDir = Join-Path $pkgRoot 'apps\backend'
+if (!(Test-Path (Join-Path $backendDir '.env'))) { throw 'Missing backend .env. Configure the native environment first.' }
+
+$services = [ordered]@{ mariadb=$DbPort; backend=$BackendPort; adminWeb=$AdminPort; supplierWeb=$SupplierPort }
+$ports = @($services.Values)
+if (@($ports | Sort-Object -Unique).Count -ne 4 -or @($ports | Where-Object { $_ -lt 1 -or $_ -gt 65535 -or $_ -in 3306,3307,3308 }).Count) {
+    throw 'Choose four distinct valid ports outside the protected MariaDB ports.'
+}
+
+$records = @()
+if (Test-Path -LiteralPath $ownedFile) {
+    $records = @((Get-Content -LiteralPath $ownedFile -Raw | ConvertFrom-Json) | Where-Object { $_.name })
+}
+$active = @{}
+foreach ($name in $services.Keys) {
+    $port = $services[$name]
+    $matching = @($records | Where-Object name -eq $name)
+    $listening = Test-TcpPortListening -Port $port
+    if ($matching.Count -gt 1 -or ($matching.Count -eq 1 -and $matching[0].port -ne $port)) {
+        throw "Ownership record mismatch for $name."
+    }
+    if ($listening) {
+        if ($matching.Count -ne 1 -or ($name -ne 'mariadb' -and !$ResumeOwned)) {
+            throw "Port $port is already listening. No process was stopped."
+        }
+        Assert-BuyLinkProcess $matching[0]
+        $active[$name] = $true
+    } elseif ($matching.Count) {
+        if (!$ResumeOwned -or (Get-CimInstance Win32_Process -Filter "ProcessId=$($matching[0].pid)" -ErrorAction Stop)) {
+            throw "Cannot prove that the tracked $name process has exited. No process was stopped."
+        }
+    }
+}
+if ($ResumeOwned -and (Test-Path -LiteralPath $ownedFile)) {
+    $records = @($records | Where-Object { $active.ContainsKey($_.name) })
+    Write-Utf8NoBom $ownedFile (ConvertTo-Json -InputObject $records -Depth 4)
+}
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 
-$backendEnv = Join-Path $pkgRoot 'apps\backend\.env'
-if (-not (Test-Path $backendEnv)) {
-    throw "Missing apps\backend\.env. Run scripts\02-setup-demo-db.ps1 and scripts\03-configure-env.ps1 first."
-}
-
-$ownedFile = Join-Path $runtimeDir 'owned-processes.json'
-$nodeExe = (Get-Command node -ErrorAction Stop).Source
-foreach ($port in @($BackendPort,$AdminPort,$SupplierPort)) { if (Test-TcpPortListening -Port $port) { throw "Port $port is already in use; refusing to start." } }
-
-# 1. Start MariaDB if not already listening
-if (-not (Test-TcpPortListening -Port $DbPort)) {
-    $mdb = Find-MariaDbBinDir
-    $myIni = Join-Path $runtimeDir "mariadb_$DbPort\my.ini"
-    if (-not (Test-Path $myIni)) { throw "Missing $myIni. Run scripts\02-setup-demo-db.ps1 first." }
-    Write-Host "Starting MariaDB on 127.0.0.1:$DbPort..."
-    $dbProc = Start-Process -FilePath $mdb.Daemon -ArgumentList @("--defaults-file=$myIni", '--standalone') -PassThru -WindowStyle Hidden
-    Register-BuyLinkProcess -Name 'mariadb' -ProcessId $dbProc.Id -Port $DbPort -ExpectedExecutable $mdb.Daemon -ExpectedArgument $myIni
-    for ($i = 0; $i -lt 30; $i++) {
+function Start-NativeService($Name, $Exe, $Entry, $Arguments, $Directory) {
+    $port = $services[$Name]
+    if ($active.ContainsKey($Name)) { Write-Host "$Name already running on $port."; return }
+    if (Test-TcpPortListening -Port $port) { throw "Port $port became occupied before starting $Name." }
+    $process = Start-Process -FilePath $Exe -ArgumentList $Arguments -WorkingDirectory $Directory -PassThru -WindowStyle Hidden `
+        -RedirectStandardOutput (Join-Path $logDir "$Name.out.log") -RedirectStandardError (Join-Path $logDir "$Name.err.log")
+    Register-BuyLinkProcess -Name $Name -ProcessId $process.Id -Port $port -ExpectedExecutable $Exe -ExpectedArgument $Entry
+    for ($i = 0; $i -lt 60; $i++) {
+        if ($process.HasExited) { throw "$Name exited with code $($process.ExitCode). See $logDir." }
+        if (Test-TcpPortListening -Port $port) {
+            $record = (Get-Content -LiteralPath $ownedFile -Raw | ConvertFrom-Json) | Where-Object name -eq $Name
+            Assert-BuyLinkProcess $record
+            Write-Host "$Name listening on 127.0.0.1:$port."
+            return
+        }
         Start-Sleep -Milliseconds 500
-        if (Test-TcpPortListening -Port $DbPort) { break }
     }
-    if (-not (Test-TcpPortListening -Port $DbPort)) { throw "MariaDB failed to listen on port $DbPort." }
-} else {
-    if (-not (Test-Path $ownedFile)) { throw 'MariaDB listener is not tracked by this package; refusing to connect.' }
-    $dbRecord = @(Get-Content $ownedFile -Raw | ConvertFrom-Json | Where-Object { $_.name -eq 'mariadb' -and $_.port -eq $DbPort })
-    if ($dbRecord.Count -ne 1) { throw 'MariaDB ownership record missing or ambiguous.' }
-    Assert-BuyLinkProcess $dbRecord[0]
+    throw "Timed out waiting for $Name on port $port. See $logDir."
 }
 
-# 2. Start Backend (with strict DB identity verification inside start-backend-verified.js)
-if (Test-TcpPortListening -Port $BackendPort) {
-    throw "Port $BackendPort is already in use. Run scripts\05-stop-buylink.ps1 or free port $BackendPort."
+if (!$active.ContainsKey('mariadb')) {
+    $mdb = Find-MariaDbBinDir
+    $ini = Join-Path $runtimeDir "mariadb_$DbPort\my.ini"
+    if (!(Test-Path -LiteralPath $ini)) { throw "Missing MariaDB configuration: $ini." }
+    Start-NativeService 'mariadb' $mdb.Daemon $ini @("--defaults-file=`"$ini`"", '--standalone') $runtimeDir
 }
-Write-Host "Starting BuyLink Backend on port $BackendPort..."
-$beOut = Join-Path $logDir 'backend.out.log'
-$beErr = Join-Path $logDir 'backend.err.log'
-$beScript = Join-Path $PSScriptRoot 'start-backend-verified.js'
-$beProc = Start-Process -FilePath $nodeExe -ArgumentList @("`"$beScript`"", '--port', "$BackendPort") -WorkingDirectory (Join-Path $pkgRoot 'apps\backend') -RedirectStandardOutput $beOut -RedirectStandardError $beErr -PassThru -WindowStyle Hidden
-Register-BuyLinkProcess -Name 'backend' -ProcessId $beProc.Id -Port $BackendPort -ExpectedExecutable $nodeExe -ExpectedArgument $beScript
 
-for ($i = 0; $i -lt 30; $i++) {
-    Start-Sleep -Milliseconds 500
-    if ($beProc.HasExited) { throw "Backend exited early. Check $beOut and $beErr" }
-    if (Test-TcpPortListening -Port $BackendPort) { break }
+$node = (Get-Command node.exe -ErrorAction Stop).Source
+$entry = Join-Path $PSScriptRoot 'start-backend-verified.js'
+$backendArgs = @("`"$entry`"", '--port', "$BackendPort")
+if ($ResumeOwned) { $backendArgs += '--isolated' }
+Start-NativeService 'backend' $node $entry $backendArgs $backendDir
+
+$webDirs = @{
+    adminWeb = Join-Path $pkgRoot 'apps\admin-web-integration-2026-11-29\admin-web'
+    supplierWeb = Join-Path $pkgRoot 'apps\supplier-web-integration-2026-11-29'
 }
-if (-not (Test-TcpPortListening -Port $BackendPort)) { throw "Backend did not start listening on port $BackendPort." }
-
-# 3. Start Admin Web (:5173)
-if (Test-TcpPortListening -Port $AdminPort) { throw "Port $AdminPort is already in use." }
-Write-Host "Starting Admin Web on http://localhost:$AdminPort ..."
-$admOut = Join-Path $logDir 'admin-web.out.log'
-$admErr = Join-Path $logDir 'admin-web.err.log'
-$admDir = Join-Path $pkgRoot 'apps\admin-web-integration-2026-11-29\admin-web'
-$admScript = Join-Path $admDir 'node_modules\vite\bin\vite.js'
-$admProc = Start-Process -FilePath $nodeExe -ArgumentList @("`"$admScript`"", '--host', '127.0.0.1', '--port', "$AdminPort", '--strictPort') -WorkingDirectory $admDir -RedirectStandardOutput $admOut -RedirectStandardError $admErr -PassThru -WindowStyle Hidden
-Register-BuyLinkProcess -Name 'adminWeb' -ProcessId $admProc.Id -Port $AdminPort -ExpectedExecutable $nodeExe -ExpectedArgument $admScript
-
-# 4. Start Supplier Web (:5174)
-if (Test-TcpPortListening -Port $SupplierPort) { throw "Port $SupplierPort is already in use." }
-Write-Host "Starting Supplier Web on http://localhost:$SupplierPort ..."
-$supOut = Join-Path $logDir 'supplier-web.out.log'
-$supErr = Join-Path $logDir 'supplier-web.err.log'
-$supDir = Join-Path $pkgRoot 'apps\supplier-web-integration-2026-11-29'
-$supScript = Join-Path $supDir 'node_modules\vite\bin\vite.js'
-$supProc = Start-Process -FilePath $nodeExe -ArgumentList @("`"$supScript`"", '--host', '127.0.0.1', '--port', "$SupplierPort", '--strictPort') -WorkingDirectory $supDir -RedirectStandardOutput $supOut -RedirectStandardError $supErr -PassThru -WindowStyle Hidden
-Register-BuyLinkProcess -Name 'supplierWeb' -ProcessId $supProc.Id -Port $SupplierPort -ExpectedExecutable $nodeExe -ExpectedArgument $supScript
-
-Start-Sleep -Seconds 3
-$lanIp = Get-ActiveLanIPv4
-Write-Host "`n=== BuyLink Services Running ===" -ForegroundColor Green
-Write-Host "  MariaDB      : 127.0.0.1:$DbPort"
-Write-Host "  Backend API  : http://127.0.0.1:$BackendPort/api/v1  (LAN: http://${lanIp}:$BackendPort/api/v1)"
-Write-Host "  Admin Web    : http://localhost:$AdminPort"
-Write-Host "  Supplier Web : http://localhost:$SupplierPort"
-Write-Host "Run scripts\06-health-check.ps1 to verify all endpoints and firewall readiness."
+foreach ($name in @('adminWeb', 'supplierWeb')) {
+    $dir = $webDirs[$name]
+    $entry = Join-Path $dir 'node_modules\vite\bin\vite.js'
+    Start-NativeService $name $node $entry @("`"$entry`"", '--host', '127.0.0.1', '--port', "$($services[$name])", '--strictPort') $dir
+}

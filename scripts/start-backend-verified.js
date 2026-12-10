@@ -23,6 +23,11 @@ const db = require(path.join(backendRoot, 'models'));
   );
   assert.equal(Number(ident.port), configuredPort, `Expected port ${configuredPort}, connected to ${ident.port}`);
   assert.equal(ident.db, process.env.DB_NAME, `Expected DB ${process.env.DB_NAME}, connected to ${ident.db}`);
+  if (process.argv.includes('--isolated')) {
+    const [[server]] = await db.sequelize.query('SELECT @@datadir AS datadir');
+    const expected = path.resolve(backendRoot, '..', '..', 'runtime', `mariadb_${configuredPort}`, 'data');
+    assert.equal(path.resolve(server.datadir).toLowerCase(), expected.toLowerCase(), 'Unexpected MariaDB data directory');
+  }
   console.log('BUYLINK_DB_IDENTITY_VERIFIED:', JSON.stringify(ident));
 
   const app = require(path.join(backendRoot, 'src', 'app'));

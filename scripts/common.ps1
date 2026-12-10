@@ -5,34 +5,56 @@ function Get-BuyLinkPackageRoot {
 }
 
 function Find-MariaDbBinDir {
-    $candidates = @()
-    if ($env:MARIADB_BIN) { $candidates += $env:MARIADB_BIN }
-    $candidates += 'C:\xampp\mysql\bin'
-    $candidates += (Get-ChildItem 'C:\Program Files\MariaDB*' -Directory -ErrorAction SilentlyContinue | ForEach-Object { Join-Path $_.FullName 'bin' })
-    $candidates += (Get-ChildItem 'C:\Program Files (x86)\MariaDB*' -Directory -ErrorAction SilentlyContinue | ForEach-Object { Join-Path $_.FullName 'bin' })
+    param([version]$MinimumVersion, [string]$BinDir)
 
-    foreach ($cmdName in @('mysqld.exe', 'mariadbd.exe')) {
-        $found = Get-Command $cmdName -ErrorAction SilentlyContinue
-        if ($found) { $candidates += (Split-Path -Parent $found.Source) }
+    $candidates = @()
+    if ($BinDir) {
+        $candidates += $BinDir
+    } else {
+        if ($env:MARIADB_BIN) { $candidates += $env:MARIADB_BIN }
+        foreach ($name in @('mariadbd.exe', 'mysqld.exe', 'mariadb.exe')) {
+            $candidates += @(Get-Command $name -CommandType Application -All -ErrorAction SilentlyContinue |
+                ForEach-Object { Split-Path -Parent $_.Source })
+        }
+        foreach ($root in @($env:ProgramFiles, ${env:ProgramFiles(x86)}, "$env:LOCALAPPDATA\Programs", "$env:SystemDrive\") |
+            Where-Object { $_ } | Select-Object -Unique) {
+            $candidates += @(Get-ChildItem -LiteralPath $root -Filter 'MariaDB*' -Directory -ErrorAction SilentlyContinue |
+                ForEach-Object { Join-Path $_.FullName 'bin' })
+        }
+        $candidates += "$env:SystemDrive\xampp\mysql\bin"
     }
 
-    foreach ($dir in ($candidates | Where-Object { $_ } | Select-Object -Unique)) {
-        if (-not (Test-Path $dir)) { continue }
-        $daemon = @('mysqld.exe', 'mariadbd.exe') | ForEach-Object { Join-Path $dir $_ } | Where-Object { Test-Path $_ } | Select-Object -First 1
-        $client = @('mysql.exe', 'mariadb.exe') | ForEach-Object { Join-Path $dir $_ } | Where-Object { Test-Path $_ } | Select-Object -First 1
-        $admin  = @('mysqladmin.exe', 'mariadb-admin.exe') | ForEach-Object { Join-Path $dir $_ } | Where-Object { Test-Path $_ } | Select-Object -First 1
-        if ($daemon -and $client -and $admin) {
-            return [PSCustomObject]@{
-                BinDir    = $dir
-                BaseDir   = (Split-Path -Parent $dir)
-                Daemon    = $daemon
-                Client    = $client
-                Admin     = $admin
-                InstallDb = (@('mysql_install_db.exe', 'mariadb-install-db.exe') | ForEach-Object { Join-Path $dir $_ } | Where-Object { Test-Path $_ } | Select-Object -First 1)
-            }
+    $blockedClients = @()
+    foreach ($dir in ($candidates | Select-Object -Unique)) {
+        if (!(Test-Path -LiteralPath $dir -PathType Container)) { continue }
+        $dir = (Resolve-Path -LiteralPath $dir).Path
+        $daemon = @('mariadbd.exe', 'mysqld.exe') | ForEach-Object { Join-Path $dir $_ } | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+        $client = @('mariadb.exe', 'mysql.exe') | ForEach-Object { Join-Path $dir $_ } | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+        $admin = @('mariadb-admin.exe', 'mysqladmin.exe') | ForEach-Object { Join-Path $dir $_ } | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+        if (!$daemon -or !$client -or !$admin) { continue }
+        $installDb = @('mariadb-install-db.exe', 'mysql_install_db.exe') | ForEach-Object { Join-Path $dir $_ } |
+            Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+        if ($MinimumVersion) {
+            if (!$installDb) { continue }
+            try { $versionText = & $client --no-defaults --version }
+            catch { $blockedClients += "$client ($($_.Exception.Message))"; continue }
+            if ($LASTEXITCODE -ne 0 -or $versionText -notmatch '(?i)\b(\d+\.\d+\.\d+)-MariaDB\b' -or
+                [version]$Matches[1] -lt $MinimumVersion) { continue }
+        }
+        return [PSCustomObject]@{
+            BinDir = $dir
+            BaseDir = Split-Path -Parent $dir
+            Daemon = $daemon
+            Client = $client
+            Admin = $admin
+            InstallDb = $installDb
         }
     }
-    throw "MariaDB 10.4+ binaries (mysqld/mariadbd, mysql, mysqladmin) were not found. Install MariaDB 10.4+ or XAMPP, or set `$env:MARIADB_BIN."
+    if ($MinimumVersion) {
+        $detail = if ($blockedClients.Count) { " Windows could not run: $($blockedClients -join '; ')." } else { '' }
+        throw "No usable MariaDB $MinimumVersion or newer Windows installation with an initialization tool was found. Install an approved distribution or specify its bin directory with -MariaDbBin.$detail"
+    }
+    throw 'MariaDB binaries were not found. Install MariaDB or set MARIADB_BIN.'
 }
 
 function Test-TcpPortListening {
