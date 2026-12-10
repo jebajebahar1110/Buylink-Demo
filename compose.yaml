@@ -24,7 +24,7 @@ services:
     volumes:
       - db-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized && mariadb --protocol=tcp --host=127.0.0.1 --user=buylink_migrate --password=\"$$DB_MIGRATION_PASSWORD\" buylink_clone --execute='SELECT 1' >/dev/null"]
       interval: 5s
       timeout: 4s
       retries: 30

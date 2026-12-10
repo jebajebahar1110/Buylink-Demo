@@ -28,6 +28,7 @@ jobs:
         run: |
           docker compose ps --all
           docker compose logs --no-color --tail 80 migrate backend
+          docker compose logs --no-color db | grep -E 'initdb.d|init process|ready for connections' || true
       - name: Stop stack
         if: always()
         run: docker compose stop
