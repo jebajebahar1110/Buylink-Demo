@@ -1,0 +1,101 @@
+x-backend: &backend
+  image: buylink-backend:local
+  build:
+    context: .
+    dockerfile: docker/backend.Dockerfile
+
+x-db-env: &db-env
+  DB_HOST: db
+  DB_PORT: "3306"
+  DB_NAME: buylink_clone
+
+services:
+  db:
+    build:
+      context: .
+      dockerfile: docker/db.Dockerfile
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: buylink_clone
+      MARIADB_ROOT_HOST: localhost
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run setup first}
+      DB_RUNTIME_PASSWORD: ${DB_RUNTIME_PASSWORD:?Run setup first}
+      DB_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD:?Run setup first}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+    stop_grace_period: 60s
+  migrate:
+    <<: *backend
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *db-env
+      DB_USER: buylink_migrate
+      DB_PASSWORD: ${DB_MIGRATION_PASSWORD:?Run setup first}
+    command: ["node", "node_modules/sequelize-cli/lib/sequelize", "db:migrate"]
+  backend:
+    <<: *backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *db-env
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      DB_USER: buylink_runtime
+      DB_PASSWORD: ${DB_RUNTIME_PASSWORD:?Run setup first}
+      JWT_SECRET: ${JWT_SECRET:?Run setup first}
+      CORS_ORIGIN: http://localhost:${ADMIN_PORT:-15173},http://localhost:${SUPPLIER_PORT:-15174}
+      SUPPLIER_PROOF_DIRECTORY: /app/proofs
+    volumes:
+      - proofs:/app/proofs
+    ports:
+      - "${API_BIND:-127.0.0.1}:${API_PORT:-15000}:5000"
+    healthcheck:
+      test: ["CMD", "node", "docker-health.cjs"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  admin:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        APP_DIR: apps/admin-web-integration-2026-11-29/admin-web
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-15173}:8080"
+    healthcheck: &web-health
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/api/v1/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  supplier:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        APP_DIR: apps/supplier-web-integration-2026-11-29
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SUPPLIER_PORT:-15174}:8080"
+    healthcheck: *web-health
+volumes:
+  db-data:
+  proofs:

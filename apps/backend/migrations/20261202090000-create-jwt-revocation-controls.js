@@ -45,9 +45,19 @@ module.exports = {
       name: 'idx_revoked_tokens_expires_at'
     });
 
-    await queryInterface.sequelize.query(
-      "ALTER TABLE revoked_tokens ADD CONSTRAINT chk_revoked_tokens_owner CHECK ((account_type = 'ASSOCIATION' AND association_user_id IS NOT NULL AND supplier_user_id IS NULL) OR (account_type = 'SUPPLIER' AND supplier_user_id IS NOT NULL AND association_user_id IS NULL))"
-    );
+    // MariaDB can reject CHECK constraints over columns with cascading foreign keys.
+    for (const event of ['INSERT', 'UPDATE']) {
+      await queryInterface.sequelize.query(
+        `CREATE TRIGGER chk_revoked_tokens_owner_before_${event.toLowerCase()}
+         BEFORE ${event} ON revoked_tokens FOR EACH ROW
+         BEGIN
+           IF NOT ((NEW.account_type = 'ASSOCIATION' AND NEW.association_user_id IS NOT NULL AND NEW.supplier_user_id IS NULL)
+                OR (NEW.account_type = 'SUPPLIER' AND NEW.supplier_user_id IS NOT NULL AND NEW.association_user_id IS NULL)) THEN
+             SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Invalid revoked token owner';
+           END IF;
+         END`
+      );
+    }
 
     await queryInterface.addColumn('users', 'token_version', {
       type: Sequelize.INTEGER.UNSIGNED,

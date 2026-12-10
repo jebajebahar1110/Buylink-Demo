@@ -1,0 +1,31 @@
+name: Clone and run
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start a fresh stack
+        run: sh scripts/setup.sh
+      - name: Verify migrations and web access
+        run: |
+          docker compose exec -T backend node -e 'const db=require("./models"); (async()=>{const [[row]]=await db.sequelize.query("SELECT COUNT(*) AS count FROM SequelizeMeta"); if(Number(row.count)!==19 || await db.Users.count()!==0) process.exitCode=1; await db.sequelize.close()})().catch(()=>{process.exitCode=1})'
+          curl --fail http://127.0.0.1:15000/api/v1/health
+          for port in 15173 15174; do
+            curl --fail "http://127.0.0.1:$port/"
+            curl --fail "http://127.0.0.1:$port/api/v1/health"
+          done
+      - name: Exercise opt-in provisioning and persist demo accounts
+        run: |
+          docker compose run --rm -T backend node scripts/provision-compose-demo.js --synthetic-demo >/dev/null
+          sh scripts/stop.sh
+          sh scripts/start.sh
+          docker compose exec -T backend node -e 'const db=require("./models"); (async()=>{const [[r]]=await db.sequelize.query("SELECT COUNT(*) AS count FROM SequelizeMeta"); if(Number(r.count)!==19 || await db.Users.count()!==6 || await db.SupplierUsers.count()!==2 || await db.ShopReceipts.count()!==0) process.exitCode=1; await db.sequelize.close()})().catch(()=>{process.exitCode=1})'
+      - name: Show failed service status
+        if: failure()
+        run: docker compose ps --all
+      - name: Stop stack
+        if: always()
+        run: docker compose stop
